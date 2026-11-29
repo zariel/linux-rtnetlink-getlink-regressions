@@ -13,22 +13,22 @@ netns all require RTNL, so a successful reply always described the
 device that the requested ifindex or name resolved to in the target
 netns at the time the reply was built.
 
-That commit made the handler run without RTNL and moved the lookup,
-for every request, into an RCU section that ends before rtnl_lock(). A
-request without RTEXT_FILTER_NAME_ONLY now sleeps on RTNL holding only
-a reference to the device. That commit checked nothing once it owned
-the lock. Commit f3c496105472 ("rtnetlink: use dev_isalive() in
-rtnl_getlink()") then added dev_isalive(), since renamed netif_is_alive(),
-there, which tests reg_state alone. __dev_change_net_namespace()
-leaves reg_state at NETREG_REGISTERED, so when the device was moved
-to another netns in the meantime, the reply is built for a device that
-is no longer in the target netns. It carries the ifindex and name the
-device has in its new netns, along with its addresses, statistics and
-remaining attributes, and the link netnsids are computed against the
-requester's netns. In the same way, a request by name can be answered
-with a device that was renamed while the request waited and no longer
-has that name. The rename case was found by reading the code and has
-not been reproduced.
+That commit made the handler run without RTNL and moved the
+lookup, for every request, into an RCU section that ends before
+rtnl_lock(). A request without RTEXT_FILTER_NAME_ONLY now sleeps on
+RTNL holding only a reference to the device. That commit checked
+nothing once it owned the lock. Commit f3c496105472 ("rtnetlink:
+use dev_isalive() in rtnl_getlink()") then added dev_isalive()
+there, since renamed netif_is_alive(), which tests reg_state alone.
+__dev_change_net_namespace() leaves reg_state at NETREG_REGISTERED,
+so when the device was moved to another netns in the meantime, the
+reply is built for a device that is no longer in the target netns. It
+carries the ifindex and name the device has in its new netns, along
+with its addresses, statistics and remaining attributes, and the link
+netnsids are computed against the requester's netns. In the same way,
+a request by name can be answered with a device that was renamed while
+the request waited and no longer has that name. The rename case was
+found by reading the code and has not been reproduced.
 
 Do the lookup under RTNL again whenever the reply is built under RTNL,
 which restores the previous guarantee for every reply built under RTNL
@@ -73,15 +73,16 @@ selftest and these commit messages were produced by AI tools directed
 by the submitter: Claude Opus 5.5, Claude Fable 5.2 and Claude Sonnet
 5.5 (Anthropic), and OpenAI gpt-6.2-sol and gpt-6.2-astra via Codex.
 Claude Fable 5.2 found this bug in its review of the series and
-designed the fix, and gpt-6.2-astra reviewed it. The submitter read
-rtnl_getlink() and __dev_change_net_namespace(), and reproduced the
+designed the fix, and gpt-6.2-astra reviewed it.
+
+I read rtnl_getlink() and __dev_change_net_namespace(), reproduced the
 regression on a bare-metal machine with a separate C reproducer, and
 reviewed this patch.
 
 Link: https://github.com/zariel/linux-rtnetlink-getlink-regressions/tree/main/nlrace/go-netns [1]
 Fixes: e896e5c0734b ("rtnetlink: do not acquire RTNL in rtnl_getlink() with RTEXT_FILTER_NAME_ONLY")
 Cc: stable@vger.kernel.org
-Closes: [PENDING: lore link to mail 2]
+Closes: https://lore.kernel.org/all/20261129215752.251291-1-kernel@cbannister.uk/
 ---
  net/core/rtnetlink.c | 41 +++++++++++++++++++++++++----------------
  1 file changed, 25 insertions(+), 16 deletions(-)

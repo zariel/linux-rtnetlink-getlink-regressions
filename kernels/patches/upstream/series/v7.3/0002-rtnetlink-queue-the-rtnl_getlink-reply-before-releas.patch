@@ -109,7 +109,7 @@ machine, reviewed nlrace.c and read rtnl_getlink().
 Link: https://github.com/zariel/linux-rtnetlink-getlink-regressions/blob/main/nlrace/c/nlrace.c [1]
 Fixes: e896e5c0734b ("rtnetlink: do not acquire RTNL in rtnl_getlink() with RTEXT_FILTER_NAME_ONLY")
 Cc: stable@vger.kernel.org
-Closes: [PENDING: lore link to mail 1]
+Closes: https://lore.kernel.org/all/20261129214529.4059732-1-kernel@cbannister.uk/
 ---
  net/core/rtnetlink.c | 32 ++++++++++++++++++++------------
  1 file changed, 20 insertions(+), 12 deletions(-)

@@ -148,8 +148,8 @@ Link: https://github.com/zariel/linux-rtnetlink-getlink-regressions/blob/main/nl
 Link: https://github.com/zariel/linux-rtnetlink-getlink-regressions/tree/main/nlrace/go-netns [2]
 Fixes: e896e5c0734b ("rtnetlink: do not acquire RTNL in rtnl_getlink() with RTEXT_FILTER_NAME_ONLY")
 Cc: stable@vger.kernel.org
-Closes: [PENDING: lore link to mail 1]
-Closes: [PENDING: lore link to mail 2]
+Closes: https://lore.kernel.org/all/20261129214529.4059732-1-kernel@cbannister.uk/
+Closes: https://lore.kernel.org/all/20261129215752.251291-1-kernel@cbannister.uk/
 ---
  net/core/rtnetlink.c | 73 +++++++++++++++++++++++++++-----------------
  1 file changed, 45 insertions(+), 28 deletions(-)
