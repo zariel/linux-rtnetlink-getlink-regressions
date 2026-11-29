@@ -1,0 +1,1 @@
+1752: vnet1671: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbgl9011 state forwarding priority 32 cost 2 

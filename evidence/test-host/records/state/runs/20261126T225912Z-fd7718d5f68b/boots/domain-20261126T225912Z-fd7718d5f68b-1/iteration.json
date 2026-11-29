@@ -1,0 +1,16 @@
+{
+  "name": "{domain}-20261126T225912Z-fd7718d5f68b-1",
+  "uuid": "{uuid}",
+  "iteration": 1,
+  "mac": "{mac}",
+  "class": "ok",
+  "since_boot_ms": 372439,
+  "guest_interface": "eth0",
+  "kernel": "7.1.0-rc4",
+  "effective_vhost": "on",
+  "qemu_netdev": "{\"type\":\"tap\",\"fd\":\"61\",\"vhost\":true,\"vhostfd\":\"52\",\"id\":\"hostnet0\"}",
+  "interface_xml": "\u003cinterface type='network'\u003e\n      \u003cmac address='{mac}'/\u003e\n      \u003csource network='{domain}-20261126T225912Z-fd7718d5f68b'/\u003e\n      \u003cmodel type='virtio'/\u003e\n      \n    \u003c/interface\u003e",
+  "effective_queues": 1,
+  "started": "2026-11-26T22:59:21.241187841Z",
+  "wall_seconds": 373.246806279
+}

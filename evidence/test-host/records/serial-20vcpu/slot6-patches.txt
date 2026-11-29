@@ -1,0 +1,5 @@
+patch sha256 (as applied, in order):
+0b212ce612b4748165f5bf71bbea0856882eda7cdcb80ee4a5281c5a6ec0998c  kbuild/patches/736/amp.patch
+4ffa83c6a2c07423c47559d696a0bc4daf4984975b87564253a2de4addc04fab  kbuild/patches/736/0001-rtnetlink-look-the-device-up-under-RTNL-in-full-rtnl.patch
+78e7c41bf86dbab4362846314d2e3fd66f2a583d419fc8d3af20313905f3835b  kbuild/patches/736/0002-rtnetlink-queue-the-rtnl_getlink-reply-before-releas.patch
+92800901c1e583b5f90a4ba140dabdbad11c53dac4e478d9ca8feccc0c185502  kbuild/patches/736/fixamp-series-v7.3.patch

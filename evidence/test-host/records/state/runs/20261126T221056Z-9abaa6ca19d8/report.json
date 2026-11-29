@@ -1,0 +1,91 @@
+{
+  "run_id": "20261126T221056Z-9abaa6ca19d8",
+  "profile": "sysd",
+  "requested_kernel": "7.3.4",
+  "net_stack": "networkmanager",
+  "started": "2026-11-26T22:10:56.578277238Z",
+  "finished": "2026-11-26T22:18:45.999118545Z",
+  "flags": [
+    "--state",
+    "{workdir}/state",
+    "--profile",
+    "sysd",
+    "--kernel-image",
+    "{workdir}/kbuild/out/amp/bzImage",
+    "--initrd-overlay",
+    "{workdir}/kbuild/out/amp/modules-overlay.cpio",
+    "--networkd-debug",
+    "--debug-shell",
+    "--probe",
+    "control",
+    "--timeout",
+    "20m",
+    "--count",
+    "120",
+    "--concurrency",
+    "1"
+  ],
+  "network": {
+    "name": "{domain}-20261126T221056Z-9abaa6ca19d8",
+    "uuid": "{uuid}",
+    "bridge": "virbgl858",
+    "subnet": "10.59.9.0/24"
+  },
+  "interface_xml": "\u003cinterface type='network'\u003e\n      \u003cmac address='{mac}'/\u003e\n      \u003csource network='{domain}-20261126T221056Z-9abaa6ca19d8'/\u003e\n      \u003cmodel type='virtio'/\u003e\n      \n    \u003c/interface\u003e",
+  "requested_boots": 120,
+  "concurrency": 1,
+  "memory_mib": 1024,
+  "vcpus": 2,
+  "requested_queues": 0,
+  "requested_vhost": "default",
+  "host_has_vhost_net": true,
+  "emulator": "QEMU emulator version 11.1.2\nCopyright (c) 2003-2026 Fabrice Bellard and the QEMU Project developers\n",
+  "virsh_version": "Compiled against library: libvirt 12.8.0\nUsing library: libvirt 12.8.0\nUsing API: QEMU 12.8.0\nRunning hypervisor: QEMU 11.1.2\nRunning against daemon: 12.8.0\n\n",
+  "host_kernel": "6.18.64",
+  "run_error": "context canceled",
+  "counts": {
+    "boot-timeout": 0,
+    "error": 0,
+    "flap-recovered": 0,
+    "hit": 0,
+    "hit-nolink": 1,
+    "ok": 0
+  },
+  "iterations": [
+    {
+      "name": "{domain}-20261126T221056Z-9abaa6ca19d8-1",
+      "uuid": "{uuid}",
+      "iteration": 1,
+      "mac": "{mac}",
+      "class": "hit-nolink",
+      "reason": "no guest carrier or DHCP lease at the lease deadline",
+      "since_boot_ms": 51579,
+      "guest_interface": "enp1s0",
+      "kernel": "7.3.4-glamp",
+      "systemd": "262.1-1.fc45",
+      "effective_vhost": "on",
+      "qemu_netdev": "{\"type\":\"tap\",\"fd\":\"44\",\"vhost\":true,\"vhostfd\":\"70\",\"id\":\"hostnet0\"}",
+      "interface_xml": "\u003cinterface type='network'\u003e\n      \u003cmac address='{mac}'/\u003e\n      \u003csource network='{domain}-20261126T221056Z-9abaa6ca19d8'/\u003e\n      \u003cmodel type='virtio'/\u003e\n      \n    \u003c/interface\u003e",
+      "effective_queues": 1,
+      "started": "2026-11-26T22:11:01.342644308Z",
+      "wall_seconds": 462.837017902,
+      "probe": {
+        "action": "control",
+        "healed_untouched": false,
+        "untouched_seconds": 0,
+        "recovered": false,
+        "error": "context canceled"
+      }
+    }
+  ],
+  "hits": 1,
+  "synthetic_hits": 0,
+  "statistics": {
+    "samples": 1,
+    "rate": 1,
+    "wilson_95_lower": 0.20654931437723745,
+    "wilson_95_upper": 1
+  },
+  "wall_seconds": 469.420841307,
+  "boots_per_minute": 0.127817077386132
+}

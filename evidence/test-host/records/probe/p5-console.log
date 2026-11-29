@@ -1,0 +1,28 @@
+[    9.862796] systemd-networkd[513]: enp1s0: Gained carrier
+[    9.872528] sshd[605]: Server listening on 0.0.0.0 port 22.
+[    9.872748] sshd[605]: Server listening on :: port 22.
+[!p]104\[0m[?7h[1G[0JStartup finished in 1.458s (kernel) + 2.620s (initrd) + 5.907s (userspace) = 9.986s.
+7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=c0b610022612425da3aedad8861bf135;user=root;hostname={host};machineid={machine-id};bootid=379cdbd203d14a17b2bf6cd0558892a8;pid=625;pidfdid=372;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=c30f78060bcd4fa4b57ef9fdb5f5744c;type=service\P+q6E616D65\[   11.203601] systemd-networkd[513]: enp1s0: Gained IPv6LL
+
+{os} 0.0.0-dev
+Kernel 7.3.4-300.fc45.x86_64 on x86_64 (ttyS0)
+
+{host} login: [   12.883308] systemd-networkd[513]: enp1s0: DHCPv4 address 10.63.141.78/24, gateway 10.63.141.1 acquired from 10.63.141.1
+[   12.911206] kauditd_printk_skb: 160 callbacks suppressed
+[   12.911220] audit: type=1334 audit(1795724692.460:106): prog-id=88 op=LOAD
+[   12.911405] audit: type=1334 audit(1795724692.460:107): prog-id=89 op=LOAD
+[   12.911504] audit: type=1334 audit(1795724692.460:108): prog-id=90 op=LOAD
+[   12.986648] audit: type=1130 audit(1795724692.538:109): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=kernel msg='unit=systemd-hostnamed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   12.963108] systemd-networkd[513]: Could not set hostname: Access denied
+[   13.929479] systemd-networkd[513]: enp1s0: Lost carrier
+[   13.929714] systemd-networkd[513]: enp1s0: DHCP lease lost
+[   13.935377] systemd-networkd[513]: Could not set hostname: Access denied
+[   16.997446] systemd-networkd[513]: enp1s0: Gained carrier
+[   17.001548] systemd-networkd[513]: enp1s0: DHCPv4 address 10.63.141.78/24, gateway 10.63.141.1 acquired from 10.63.141.1
+[   17.011779] systemd-networkd[513]: Could not set hostname: Access denied
+systemd-hostnamed.service: Deactivated successfully.
+[   47.072127] audit: type=1131 audit(1795724726.623:110): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=kernel msg='unit=systemd-hostnamed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   47.092922] audit: type=1334 audit(1795724726.645:111): prog-id=88 op=UNLOAD
+systemd-tmpfiles-clean.service: Deactivated successfully.
+[  901.414945] audit: type=1130 audit(1795725580.964:112): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=kernel msg='unit=systemd-tmpfiles-clean comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  901.416699] audit: type=1131 audit(1795725580.964:113): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=kernel msg='unit=systemd-tmpfiles-clean comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'

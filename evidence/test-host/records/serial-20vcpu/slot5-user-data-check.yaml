@@ -1,0 +1,61 @@
+#cloud-config
+write_files:
+  - path: /root/repro-loop.sh
+    permissions: "0755"
+    content: |
+      #!/bin/sh
+      # Copied verbatim from https://github.com/systemd/systemd/issues/43928
+      # ("Steps to reproduce the problem"), fetched 2026-11-27. Run as root
+      # while following `journalctl -fu systemd-networkd`.
+      for i in $(seq 1 30); do
+          ip link add "nrh$i" type veth peer name "nrp$i"
+          ip netns add "nrns$i"
+          ip link set "nrp$i" netns "nrns$i"
+          ip netns del "nrns$i"
+      done
+  - path: /root/00-veth-repro.network
+    content: |
+      # Copied verbatim from https://github.com/systemd/systemd/issues/43928;
+      # install at /run/systemd/network/00-veth-repro.network, then `networkctl reload`.
+      [Match]
+      Name=nr*
+      
+      [Link]
+      Unmanaged=yes
+  - path: /root/run43928.sh
+    permissions: "0755"
+    content: |
+      #!/bin/sh
+      MODE=check
+      echo "R43928-TAINT-BEFORE $(cat /proc/sys/kernel/tainted)"
+      set -x
+      command -v networkctl >/dev/null || timeout 180 dnf -y install systemd-networkd
+      mkdir -p /etc/systemd/network
+      printf '[Match]\nName=en*\n[Network]\nDHCP=yes\n' > /etc/systemd/network/10-repro.network
+      timeout 30 systemctl stop NetworkManager
+      timeout 30 systemctl mask NetworkManager
+      timeout 30 systemctl unmask systemd-networkd
+      timeout 30 systemctl start systemd-networkd
+      set +x
+      sleep 8
+      echo "R43928-VERSIONS $(uname -r) $(systemctl --version | head -1) networkd=$(systemctl is-active systemd-networkd)"
+      networkctl list --no-pager
+      sleep 5
+      if [ $MODE = file ]; then
+        cp /root/00-veth-repro.network /run/systemd/network/
+        networkctl reload
+        sleep 2
+      fi
+      if [ $MODE != check ]; then
+        for r in 1 2 3; do
+          t0=$(date +%s)
+          sh /root/repro-loop.sh
+          sleep 5
+          j=$(journalctl -u systemd-networkd --since "@$t0" --no-pager)
+          echo "R43928-RUN $r mode=$MODE update_link_state=$(echo "$j" | grep -c 'Failed to update link state: No such device') failed_frequently=$(echo "$j" | grep -c 'entered the failed state frequently') wait_init=$(echo "$j" | grep -c 'Failed to wait for the interface to be initialized: No such device')"
+        done
+      fi
+      echo "R43928-TAINT-AFTER $(cat /proc/sys/kernel/tainted)"
+      echo R43928-DONE
+runcmd:
+  - [ systemd-run, --no-block, --unit=repro43928, -p, StandardOutput=journal+console, -p, StandardError=journal+console, /bin/sh, /root/run43928.sh ]

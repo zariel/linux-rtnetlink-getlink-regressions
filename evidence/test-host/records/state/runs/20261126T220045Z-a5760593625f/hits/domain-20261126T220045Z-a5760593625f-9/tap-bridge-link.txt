@@ -1,0 +1,1 @@
+1432: vnet1377: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbgl8478 state forwarding priority 32 cost 2 

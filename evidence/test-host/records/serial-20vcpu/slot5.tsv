@@ -1,0 +1,25 @@
+kernel	mode	run_id	check	result	host
+v7.4-rc4-guestcfg	build-seconds	-	-	0	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-guestcfg	config CONFIG_VETH	-	-	CONFIG_VETH=y	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-guestcfg	config CONFIG_CGROUP_BPF	-	-	CONFIG_CGROUP_BPF=y	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-guestcfg	config CONFIG_BPF_SYSCALL	-	-	CONFIG_BPF_SYSCALL=y	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-guestcfg	config CONFIG_BTRFS_FS	-	-	CONFIG_BTRFS_FS=y	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-guestcfg	config CONFIG_VIRTIO_BLK	-	-	CONFIG_VIRTIO_BLK=y	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-guestcfg	check	20261127T053201Z-e04c2dd8cf64	taint 54.146365]/68.407203] [   63.383614] sh[534]: R43928-VERSIONS 7.4.0-rc4-glv7.4-rc4-guestcfg systemd 262 (262-3.fc45) networkd=active	[   68.408753] sh[534]: R43928-DONE
+	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-guestcfg	nofile	20261127T053312Z-1ce31376bfe1	taint 54.101974]/85.571449] [   63.311714] sh[533]: R43928-VERSIONS 7.4.0-rc4-glv7.4-rc4-guestcfg systemd 262 (262-3.fc45) networkd=active	[   85.573475] sh[533]: R43928-DONE
+	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-guestcfg	file	20261127T053440Z-1ff1e65c4691	taint 54.017642]/87.516266] repro-ubuntu login: [   63.219327] sh[535]: R43928-VERSIONS 7.4.0-rc4-glv7.4-rc4-guestcfg systemd 262 (262-3.fc45) netw	[   87.517812] sh[535]: R43928-DONE
+	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-guestcfg	build-seconds	-	-	965	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-guestcfg	config CONFIG_VETH	-	-	CONFIG_VETH=y	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-guestcfg	config CONFIG_CGROUP_BPF	-	-	CONFIG_CGROUP_BPF=y	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-guestcfg	config CONFIG_BPF_SYSCALL	-	-	CONFIG_BPF_SYSCALL=y	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-guestcfg	config CONFIG_BTRFS_FS	-	-	CONFIG_BTRFS_FS=y	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-guestcfg	config CONFIG_VIRTIO_BLK	-	-	CONFIG_VIRTIO_BLK=y	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-guestcfg	check	20261127T055215Z-07ca0501db08	taint 54.847506]/69.025509] repro-ubuntu login: [   64.005139] sh[533]: R43928-VERSIONS 7.4.0-rc4-glv7.4-rc4-fix-guestcfg systemd 262 (262-3.fc45) 	[   69.027478] sh[533]: R43928-DONE
+	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-guestcfg	nofile	20261127T055326Z-fbe456311937	taint 54.170643]/85.597117] [   63.280437] sh[534]: R43928-VERSIONS 7.4.0-rc4-glv7.4-rc4-fix-guestcfg systemd 262 (262-3.fc45) networkd=active	[   85.597235] sh[534]: R43928-DONE
+	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-guestcfg	file	20261127T055455Z-99e2b5ded6c2	taint 54.124792]/87.609871] repro-ubuntu login: [   63.295028] sh[539]: R43928-VERSIONS 7.4.0-rc4-glv7.4-rc4-fix-guestcfg systemd 262 (262-3.fc45) 	[   87.609984] sh[539]: R43928-DONE
+	guestcfg (Fedora recipe + VETH, CGROUP_BPF, BPF_SYSCALL), Fedora cloud guest, 20 vCPU, L1 6.18.64 mitigations=off

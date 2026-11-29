@@ -1,0 +1,3 @@
+#cloud-config
+bootcmd:
+  - [ sh, -c, "echo R-TAINT $(cat /proc/sys/kernel/tainted) > /dev/ttyS0" ]

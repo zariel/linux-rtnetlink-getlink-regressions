@@ -1,0 +1,5 @@
+kernel	build_seconds	userfaultfd	run_id	taint(before/end)	pass	fail	skip	host
+mainline-good-uffd	333	CONFIG_USERFAULTFD=y	20261127T025931Z-c5bc33a2d855	0/0	20	0	0	small config + USERFAULTFD (-uffd variants), 20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad-uffd	339	CONFIG_USERFAULTFD=y	20261127T030515Z-aabb741a1343	0/0	0	20	0	small config + USERFAULTFD (-uffd variants), 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-uffd	275	CONFIG_USERFAULTFD=y	20261127T030956Z-c1d302cea1f3	0/0	0	20	0	small config + USERFAULTFD (-uffd variants), 20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-uffd	272	CONFIG_USERFAULTFD=y	20261127T031433Z-18d71524fc01	0/0	20	0	0	small config + USERFAULTFD (-uffd variants), 20 vCPU, L1 6.18.64 mitigations=off

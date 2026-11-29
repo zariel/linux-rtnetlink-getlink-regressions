@@ -1,0 +1,37 @@
+<domain type='kvm'>
+  <name>{domain}-20261126T225912Z-bc80cfeb2d39-1</name>
+  <uuid>{uuid}</uuid>
+  <memory unit='MiB'>1024</memory>
+  <vcpu>2</vcpu>
+  <os>
+    <type arch='x86_64' machine='q35'>hvm</type>
+    <kernel>{workdir}/kbuild/out/series-base/bzImage</kernel>
+    <initrd>{workdir}/state/cache/mini-7.3.4-65195c05d31cc20bd2e1/initrd</initrd>
+        <cmdline>console=ttyS0,115200n8 loglevel=7 printk.time=1 sysrq_always_enabled=1 repro.lease=3000 repro.queues=0 repro.nlrace=5000 repro.nldummy=1 repro.nlmode=dump</cmdline>
+  </os>
+  <features><acpi/><apic/></features>
+  <cpu mode='custom' match='exact'><model fallback='forbid'>qemu64</model></cpu>
+  <clock offset='utc'/>
+  <on_poweroff>destroy</on_poweroff>
+  <on_reboot>restart</on_reboot>
+  <on_crash>preserve</on_crash>
+  <devices>
+    <emulator>/run/libvirt/nix-emulators/qemu-system-x86_64</emulator>
+    
+    <interface type='network'>
+      <mac address='{mac}'/>
+      <source network='{domain}-20261126T225912Z-bc80cfeb2d39'/>
+      <model type='virtio'/>
+      
+    </interface>
+    <serial type='pty'>
+      <log file='{workdir}/state/runs/20261126T225912Z-bc80cfeb2d39/boots/{domain}-20261126T225912Z-bc80cfeb2d39-1/console.log' append='on'/>
+      <target port='0'/>
+    </serial>
+    <console type='pty'><target type='serial' port='0'/></console>
+    <serial type='pty'>
+      <target port='1'/>
+    </serial>
+    <memballoon model='none'/>
+  </devices>
+</domain>

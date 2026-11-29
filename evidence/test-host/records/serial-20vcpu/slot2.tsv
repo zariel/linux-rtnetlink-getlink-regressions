@@ -1,0 +1,19 @@
+kernel	flags	run_id	check	detail	host
+mainline-good	-t 60 -f 2 (run 1)	20261127T012056Z-0d233ea587a2	taint 0/0	rounds=2164659 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+mainline-good	-t 60 -f 2 (run 2)	20261127T012056Z-0d233ea587a2	taint 0/0	rounds=2099615 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+mainline-good	-t 60 -f 2 (run 3)	20261127T012056Z-0d233ea587a2	taint 0/0	rounds=2165724 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+mainline-good	-t 60 -f 2 (run 4)	20261127T012056Z-0d233ea587a2	taint 0/0	rounds=2122929 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+mainline-good	-t 60 -f 2 (run 5)	20261127T012056Z-0d233ea587a2	taint 0/0	rounds=2350176 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	-t 60 -f 2 (run 1)	20261127T012601Z-88fed6784e6b	taint 0/0	rounds=1796137 violations=16 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	-t 60 -f 2 (run 2)	20261127T012601Z-88fed6784e6b	taint 0/0	rounds=1973099 violations=24 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	-t 60 -f 2 (run 3)	20261127T012601Z-88fed6784e6b	taint 0/0	rounds=2028322 violations=22 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	-t 60 -f 2 (run 4)	20261127T012601Z-88fed6784e6b	taint 0/0	rounds=2022980 violations=21 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	-t 60 -f 2 (run 5)	20261127T012601Z-88fed6784e6b	taint 0/0	rounds=1905120 violations=25 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	-t 60 -f 4 (run 1)	20261127T013106Z-e461e7667355	taint 0/0	rounds=914880 violations=1 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	-t 60 -f 4 (run 2)	20261127T013106Z-e461e7667355	taint 0/0	rounds=782340 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	-t 60 -f 4 (run 3)	20261127T013106Z-e461e7667355	taint 0/0	rounds=888351 violations=1 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	-t 60 -f 4 (run 4)	20261127T013106Z-e461e7667355	taint 0/0	rounds=877428 violations=3 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	-t 60 -f 4 (run 5)	20261127T013106Z-e461e7667355	taint 0/0	rounds=848487 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	nlrace-go-v2 -create,-flooders,4,-duration,60s,-json	20261127T013610Z-6e6f5377f273	taint 0/0	NLX-RESULT rc=0 {"kernel":"7.1.0-rc4","iterations":2355,"violations":1,"rate":0.0004246284501061571,"dev":"nlrace0","flooders":4,"toggle":"carrier"}	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	nlrace-go-v2 -create,-flooders,0,-duration,60s,-json	20261127T013714Z-61800859b263	taint 0/0	NLX-RESULT rc=0 {"kernel":"7.1.0-rc4","iterations":1549,"violations":0,"rate":0,"dev":"nlrace0","flooders":0,"toggle":"carrier"}	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	nlrace-ext-v2 -create,-mode,netns,-duration,60s,-json	20261127T013819Z-f86a03febbeb	taint 0/0	NLX-RESULT rc=0 {"kernel":"7.1.0-rc4","iterations":6955,"violations":36,"rate":0.0051761322789360175,"dev":"nlrace0","flooders":4,"toggle":"move","mode":"netns"}	20 vCPU, L1 6.18.64 mitigations=off

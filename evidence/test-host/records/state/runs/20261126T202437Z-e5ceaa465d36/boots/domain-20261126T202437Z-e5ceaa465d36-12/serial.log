@@ -1,0 +1,176 @@
+[    0.000000] Linux version 7.3.4-300.fc45.x86_64 (mockbuild@6c97d7af9035435fb378b1314920ee53) (gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3), GNU ld version 2.47.20260726) #1 SMP PREEMPT_DYNAMIC Wed Nov 11 00:15:32 UTC 2026
+[    0.031377] Kernel command line: console=ttyS0,115200n8 root=/dev/vda rootfstype=squashfs ro ip=:::::enp1s0:dhcp systemd.wants=systemd-network-generator.service systemd.wants=systemd-networkd.service systemd.log_level=info systemd.log_target=console systemd.show_status=0 loglevel=6
+[    0.031592] Unknown kernel command line parameters "ip=:::::enp1s0:dhcp", will be passed to user space.
+[    0.293330] audit: type=2000 audit(1795724693.613:1): state=initialized audit_enabled=0 res=1
+[    0.315698] virt/tdx: TDX not supported by the host platform
+[    0.493508] SCSI subsystem initialized
+[    0.715784] VFS: Disk quotas dquot_6.6.0
+[    0.716285] ACPI: IRQ 4 override to edge(!), high(!)
+[    0.774500] Initialise system trusted keyrings
+[    0.774535] Key type blacklist registered
+[    0.785493] integrity: Platform Keyring initialized
+[    0.785503] integrity: Machine keyring initialized
+[    0.800518] Key type asymmetric registered
+[    0.800519] Asymmetric key parser 'x509' registered
+[    0.884974] virtio_blk virtio1: [vda] 724064 512-byte logical blocks (371 MB/354 MiB)
+[    0.898890] virtio_blk virtio2: [vdb] 524288 512-byte logical blocks (268 MB/256 MiB)
+[    0.961195] Loading compiled-in X.509 certificates
+[    0.964266] Loaded X.509 cert 'Fedora kernel signing key: 51fe25551a212125aab179daefb5b0b1b5a92ce2'
+[    1.219276] Loaded X.509 cert 'Fedora IMA CA: a8a00c31663f853f9c6ff2564872e378af026b28'
+[    1.227749] Key type .fscrypt registered
+[    1.227750] Key type fscrypt-provisioning registered
+[    1.230336] Key type big_key registered
+[    1.232454] Key type encrypted registered
+[    1.232467] Loading compiled-in module X.509 certificates
+[    1.233227] Loaded X.509 cert 'Fedora kernel signing key: 51fe25551a212125aab179daefb5b0b1b5a92ce2'
+[    1.259451] Unstable clock detected, switching default tracing clock to "global"
+[    1.259451] If you want to keep using the local clock, then add:
+[    1.259451]   "trace_clock=local"
+[    1.259451] on the kernel command line
+P+q6E616D65\[    1.536637] random: crng init done
+Successfully made /usr/ read-only.
+[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0Jsystemd 262.1-1.fc45 running in system mode (+PAM +AUDIT +SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF +XKBCOMMON +UTMP +LIBARCHIVE)
+Detected virtualization kvm.
+Detected architecture x86-64.
+Running in initrd.
+Initializing machine ID from SMBIOS/DMI UUID.
+No hostname configured, using default hostname.
+Hostname set to <fedora>.
+]3008;start=f1faad32ea284862985da02fe872b405;user=root;hostname=fedora;machineid={machine-id};bootid={machine-id};pid=1;pidfdid=1;comm=systemd;type=boot\bpf-restrict-fs: LSM BPF program attached
+Queued start job for default target initrd.target.
+systemd-vconsole-setup.service: Deactivated successfully.
+initrd-parse-etc.service: Deactivated successfully.
+initrd-parse-etc.service: Triggering OnSuccess= dependencies.
+dracut-pre-pivot.service: Deactivated successfully.
+dracut-mount.service: Deactivated successfully.
+dracut-pre-mount.service: Deactivated successfully.
+systemd-ask-password-console.path: Deactivated successfully.
+dracut-initqueue.service: Deactivated successfully.
+systemd-sysctl.service: Deactivated successfully.
+systemd-tmpfiles-setup.service: Deactivated successfully.
+systemd-udev-trigger.service: Deactivated successfully.
+systemd-vconsole-setup.service: Deactivated successfully.
+initrd-cleanup.service: Deactivated successfully.
+systemd-udevd.service: Deactivated successfully.
+systemd-udevd-varlink.socket: Deactivated successfully.
+dracut-pre-udev.service: Deactivated successfully.
+dracut-cmdline.service: Deactivated successfully.
+systemd-tmpfiles-setup-dev.service: Deactivated successfully.
+systemd-tmpfiles-setup-dev-early.service: Deactivated successfully.
+kmod-static-nodes.service: Deactivated successfully.
+initrd-udevadm-cleanup-db.service: Deactivated successfully.
+[0;1;39mSwitching root.[0m
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0Jsystemd 262.1-1.fc45 running in system mode (+PAM +AUDIT +SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF +XKBCOMMON +UTMP +LIBARCHIVE)
+Detected virtualization kvm.
+Detected architecture x86-64.
+Initializing machine ID from SMBIOS/DMI UUID.
+Installed transient '/etc/machine-id' file.
+Hostname set to <{host}>.
+]3008;start=d6827829d9254e60943cff9531ad2ec1;user=root;hostname={host};machineid={machine-id};bootid={machine-id};pid=1;pidfdid=1;comm=systemd;type=boot\bpf-restrict-fs: LSM BPF program attached
+Queued start job for default target graphical.target.
+systemd-journald.service: Deactivated successfully.
+initrd-switch-root.service: Deactivated successfully.
+systemd-journald.service: Scheduled restart job, restart counter is at 1.
+[    5.863913] audit: type=1130 audit(1795724698.419:2): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=kernel msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.833141] systemd-modules-load[441]: Using 2 probe threads
+[    5.927724] audit: type=1130 audit(1795724698.483:3): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=kernel msg='unit=systemd-tmpfiles-setup-dev-early comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.971653] audit: type=1130 audit(1795724698.527:4): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=kernel msg='unit=lvm2-monitor comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.998428] audit: type=1130 audit(1795724698.554:5): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=kernel msg='unit=systemd-tmpfiles-setup-dev comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.012092] audit: type=1334 audit(1795724698.555:6): prog-id=23 op=UNLOAD
+[    6.012101] audit: type=1334 audit(1795724698.555:7): prog-id=22 op=UNLOAD
+[    6.021846] audit: type=1334 audit(1795724698.578:8): prog-id=51 op=LOAD
+[    6.024914] audit: type=1334 audit(1795724698.579:9): prog-id=52 op=LOAD
+[    6.005404] systemd-modules-load[441]: Inserted module 'nf_conntrack'
+[    6.085367] audit: type=1130 audit(1795724698.641:10): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=kernel msg='unit=systemd-udev-trigger comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.105428] systemd-modules-load[441]: Inserted module 'ip_vs'
+[    6.114645] systemd-modules-load[441]: Inserted module 'br_netfilter'[    6.148724] Bridge firewalling registered
+
+[    6.127252] systemd-modules-load[441]: Inserted module 'ip_vs_rr'
+[    6.134066] systemd-modules-load[441]: Inserted module 'ip_vs_sh'
+[    6.135953] systemd-modules-load[441]: Inserted module 'ip_vs_wrr'
+[    6.176582] audit: type=1130 audit(1795724698.731:11): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=kernel msg='unit=systemd-modules-load comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.169415] systemd-udevd[464]: Using default interface naming scheme 'v261'.
+modprobe@tun.service: Deactivated successfully.
+modprobe@overlay.service: Deactivated successfully.
+[    7.054510] lpc_ich 0000:00:1f.0: I/O space for GPIO uninitialized
+[0;1;39mvar.mount: Directory /var to mount over is not empty, mounting anyway.[0m
+[0;1;39mos-generation-activate.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[0;1;33m[0;1;38:5:185mos-generation-activate.service: Failed with result 'exit-code'.[0m
+[0;1;39mos-boot-complete.target: Job os-boot-complete.target/start failed with result 'dependency'.[0m
+[0;1;39mos-boot-health.service: Job os-boot-health.service/start failed with result 'dependency'.[0m
+os-boot-health.service: Triggering OnFailure= dependencies.
+[0;1;39mosc-agent.service: Job osc-agent.service/start failed with result 'dependency'.[0m
+[0;1;39mos-configured-units-check.service: Job os-configured-units-check.service/start failed with result 'dependency'.[0m
+[    7.358083] nfsrahead[498]: skipping non-NFS device 253:16
+[0;1;39mos-system-extensions-activate.service: Job os-system-extensions-activate.service/start failed with result 'dependency'.[0m
+[0;1;39mos-host-config-verify.service: Job os-host-config-verify.service/start failed with result 'dependency'.[0m
+[0;1;39mos-host-config-prepare.service: Job os-host-config-prepare.service/start failed with result 'dependency'.[0m
+[0;1;39mos-kubeadm-activate.service: Job os-kubeadm-activate.service/start failed with result 'dependency'.[0m
+[0;1;39mos-volumes-activate.service: Job os-volumes-activate.service/start failed with result 'dependency'.[0m
+[0;1;39mos-endpoint-activate.service: Job os-endpoint-activate.service/start failed with result 'dependency'.[0m
+[0;1;39mos-system-extensions-reload.service: Job os-system-extensions-reload.service/start failed with result 'dependency'.[0m
+[0;1;39msystemd-confext.service: Job systemd-confext.service/start failed with result 'dependency'.[0m
+[0;1;39msystemd-sysext.service: Job systemd-sysext.service/start failed with result 'dependency'.[0m
+[    7.368122] nfsrahead[499]: skipping non-NFS device 253:0
+[0;1;39metc-kubernetes.mount: Directory /etc/kubernetes to mount over is not empty, mounting anyway.[0m
+[0;1;39mos-generation-activate.service: Main process exited, code=exited, status=226/NAMESPACE[0m
+[0;1;33m[0;1;38:5:185mos-generation-activate.service: Failed with result 'exit-code'.[0m
+[    7.728360] systemd-vconsole-setup[521]: Configuration of first virtual console was skipped, ignoring remaining ones.
+[    8.775800] systemd-nsresourced[480]: userns-restrict BPF-LSM program userns_restrict_path_chown now attached.
+[    8.782907] systemd-nsresourced[480]: userns-restrict BPF-LSM program userns_restrict_path_mkdir now attached.
+[    8.791801] systemd-nsresourced[480]: userns-restrict BPF-LSM program userns_restrict_path_mknod now attached.
+[    8.801470] systemd-nsresourced[480]: userns-restrict BPF-LSM program userns_restrict_path_symlink now attached.
+[    8.811304] systemd-nsresourced[480]: userns-restrict BPF-LSM program userns_restrict_path_link now attached.
+[    8.820665] systemd-nsresourced[480]: userns-restrict BPF-LSM program userns_restrict_sb_kern_mount now attached.
+[    8.833455] systemd-nsresourced[480]: userns-restrict BPF-LSM program userns_restrict_task_fix_setgroups now attached.
+[    8.837750] systemd-nsresourced[480]: userns-restrict BPF-LSM program userns_restrict_retire_userns_sysctls now attached.
+[    8.908456] systemd-resolved[469]: Positive Trust Anchors:
+[    8.914700] systemd-resolved[469]: . IN DS 20326 8 2 e06d44b80b8f1d39a95c0b0d7c65d08458e880409bbc683457104237c7f8ec8d
+[    8.917866] systemd-resolved[469]: . IN DS 38696 8 2 683d2d0acb8c9b712a1948b27f741219298d0a450d612c483af444a4c0fb2b16
+[    8.920376] systemd-resolved[469]: Negative trust anchors: home.arpa 10.in-addr.arpa 16.172.in-addr.arpa 17.172.in-addr.arpa 18.172.in-addr.arpa 19.172.in-addr.arpa 20.172.in-addr.arpa 21.172.in-addr.arpa 22.172.in-addr.arpa 23.172.in-addr.arpa 24.172.in-addr.arpa 25.172.in-addr.arpa 26.172.in-addr.arpa 27.172.in-addr.arpa 28.172.in-addr.arpa 29.172.in-addr.arpa 30.172.in-addr.arpa 31.172.in-addr.arpa 170.0.0.192.in-addr.arpa 171.0.0.192.in-addr.arpa 168.192.in-addr.arpa d.f.ip6.arpa ipv4only.arpa resolver.arpa corp home internal intranet lan local private test
+[    8.947877] systemd-resolved[469]: Using system hostname '{host}'.
+[    9.040791] vgimportdevices[553]:   Root VG auto import is not enabled.
+lvm-devices-import.service: Deactivated successfully.
+[    9.163680] os-boot-recovery[549]: os-boot-health: os.generation kernel argument is required
+[0;1;39mos-boot-recovery.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;1;33m[0;1;38:5:185mos-boot-recovery.service: Failed with result 'exit-code'.[0m
+[    9.366401] systemd-logind[555]: Watching system buttons on /dev/input/event0 (Power Button)
+[    9.377105] systemd-logind[555]: Watching system buttons on /dev/input/event1 (AT Translated Set 2 keyboard)
+[    9.397415] systemd-logind[555]: New seat seat0.
+os-runtime-boot-signal.service: Deactivated successfully.
+[    9.407334] os-runtime-boot[550]: {os} runtime reached systemd userspace
+[    9.457506] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    9.461987] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    9.462195] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    9.458530] systemd-networkd[513]: lo: Link UP
+[    9.460645] systemd-networkd[513]: lo: Gained carrier
+[    9.496861] os-ssh-host-keys[551]: os-ssh-host-keys action=replaced path=/var/lib/os/ssh/host-keys/ssh_host_ed25519_key
+[    9.507238] systemd-networkd[513]: enp1s0: Interface name change detected, renamed to eth0.
+[    9.507376] systemd-networkd[513]: eth0: Interface name change detected, renamed to enp1s0.
+[    9.512871] systemd-networkd[513]: enp1s0: Configuring with /run/systemd/network/70-enp1s0.network.
+[    9.513771] systemd-networkd[513]: enp1s0: Link UP
+[    9.514100] systemd-networkd[513]: enp1s0: Gained carrier
+os-ssh-host-keys.service: Deactivated successfully.
+[    9.544916] dbus-broker-launch[556]: Ready
+rpc-statd-notify.service: rpc-statd-notify.service: Unable to locate executable '/usr/sbin/sm-notify': No such file or directory
+[    9.577248] sshd[608]: Server listening on 0.0.0.0 port 22.
+[    9.580587] sshd[608]: Server listening on :: port 22.
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8Startup finished in 1.317s (kernel) + 2.607s (initrd) + 5.790s (userspace) = 9.715s.
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=a257d866930840568479dcf5e2c9e35b;user=root;hostname={host};machineid={machine-id};bootid={machine-id};pid=627;pidfdid=378;comm=(agetty);servicename={test-shell}.service;invocationid=a493910bda6e4832b0a1bfd98dd6265e;type=service\P+q6E616D65\
+{os} 0.0.0-dev
+Kernel 7.3.4-300.fc45.x86_64 on x86_64 (ttyS0)
+
+{host} login: root (automatic login)
+
+[   10.819780] login[627]: pam_unix(login:session): session opened for user root(uid=0) by root(uid=0)
+[   10.867450] kauditd_printk_skb: 165 callbacks suppressed
+[   10.867455] audit: type=1105 audit(1795724703.423:109): pid=627 uid=0 auid=0 ses=1 subj=kernel msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/bin/login" hostname={host} addr=? terminal=/dev/ttyS0 res=success'
+[   10.875809] audit: type=1110 audit(1795724703.424:110): pid=627 uid=0 auid=0 ses=1 subj=kernel msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/bin/login" hostname={host} addr=? terminal=/dev/ttyS0 res=success'
+[   10.841459] login[627]: DIALUP AT ttyS0 BY root[   10.875815] audit: type=1112 audit(1795724703.424:111): pid=627 uid=0 auid=0 ses=1 subj=kernel msg='op=login id=0 exe="/usr/bin/login" hostname={host} addr=? terminal=ttyS0 res=success'
+
+[   10.853215] login[627]: [0;1;39mROOT LOGIN ON ttyS0[0m
+[   10.899967] audit: type=1334 audit(1795724703.456:112): prog-id=91 op=LOAD
+[   10.900143] audit: type=1334 audit(1795724703.456:113): prog-id=92 op=LOAD
+[   10.900342] audit: type=1334 audit(1795724703.456:114): prog-id=93 op=LOAD
+[   10.978476] audit: type=1130 audit(1795724703.534:115): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=kernel msg='unit=systemd-hostnamed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+]3008;start={uuid};type=shell;machineid={machine-id};user=root;hostname={host};bootid={uuid};pid=631;cwd=/root\[?2004h[root@{host} ~]# 

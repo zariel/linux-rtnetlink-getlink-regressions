@@ -1,0 +1,5 @@
+#cloud-config
+bootcmd:
+  - [ sh, -c, "echo R-TAINT-EARLY $(cat /proc/sys/kernel/tainted) > /dev/console" ]
+runcmd:
+  - [ sh, -c, "echo R-TAINT-END $(cat /proc/sys/kernel/tainted) > /dev/console" ]

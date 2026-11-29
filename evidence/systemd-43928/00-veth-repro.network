@@ -1,0 +1,7 @@
+# Copied verbatim from https://github.com/systemd/systemd/issues/43928;
+# install at /run/systemd/network/00-veth-repro.network, then `networkctl reload`.
+[Match]
+Name=nr*
+
+[Link]
+Unmanaged=yes

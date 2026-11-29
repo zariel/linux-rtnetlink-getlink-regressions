@@ -1,0 +1,9 @@
+<network>
+  <name>{domain}-20261126T231204Z-363cf5f7b2ae</name>
+  <uuid>{uuid}</uuid>
+  <forward mode='nat'/>
+  <bridge name='virbgl4509' stp='off' delay='0'/>
+  <ip address='10.166.120.1' prefix='24'>
+    <dhcp><range start='10.166.120.2' end='10.166.120.254'/></dhcp>
+  </ip>
+</network>

@@ -1,0 +1,240 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0
+export PATH=/bin:/sbin
+B=/bin/busybox
+$B --install -s /bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+
+hold=0
+linger=0
+lease=4
+queues=0
+cycles=0
+nlrace=0
+nlc=0
+nlcruns=5
+nlcflood=
+nlgod=0
+nlxargs=
+selftest=0
+nlgoruns=10
+nlflood=4
+nlmode=getlink
+nldummy=0
+rename=0
+for arg in $(cat /proc/cmdline); do
+    case "$arg" in
+        repro.hold=1) hold=1 ;;
+        repro.linger=1) linger=1 ;;
+        repro.lease=*) lease=${arg#*=} ;;
+        repro.queues=*) queues=${arg#*=} ;;
+        repro.cycles=*) cycles=${arg#*=} ;;
+        repro.rename=1) rename=1 ;;
+        repro.nlrace=*) nlrace=${arg#*=} ;;
+        repro.nlc=*) nlc=${arg#*=} ;;
+        repro.nlcruns=*) nlcruns=${arg#*=} ;;
+        repro.nlcflood=*) nlcflood=${arg#*=} ;;
+        repro.nlgod=*) nlgod=${arg#*=} ;;
+        repro.nlxargs=*) nlxargs=${arg#*=} ;;
+        repro.selftest=*) selftest=${arg#*=} ;;
+        repro.nlgoruns=*) nlgoruns=${arg#*=} ;;
+        repro.nlmode=*) nlmode=${arg#*=} ;;
+        repro.nlflood=*) nlflood=${arg#*=} ;;
+        repro.nldummy=1) nldummy=1 ;;
+    esac
+done
+
+cat > /run/dhcp <<'SCRIPT'
+#!/bin/sh
+case "$1" in
+    bound|renew)
+        [ "$subnet" = 255.255.255.0 ] || exit 1
+        ip addr replace "$ip/24" dev "$interface" || exit 1
+        for gw in $router; do
+            ip route replace default via "$gw" dev "$interface"
+            break
+        done
+        echo "MINI-LEASE $interface $ip"
+        ;;
+esac
+SCRIPT
+chmod +x /run/dhcp
+
+finish() {
+    echo "MINI-RESULT $1"
+    if [ "$hold" = 1 ]; then
+        setsid cttyhack sh -i </dev/ttyS0 >/dev/ttyS0 2>&1
+    fi
+    # Allow the host to consume the last console lines before QEMU exits.
+    sleep 120
+    echo o > /proc/sysrq-trigger
+    poweroff -f
+    while :; do sleep 60; done
+}
+
+while IFS= read -r mod; do
+    [ -z "$mod" ] || insmod "$mod" || { echo "MINI-INFO failed at line $LINENO"; finish error; }
+done < /modules/load
+
+# A built-in driver can bind asynchronously, so give the NIC a few seconds to appear.
+t=0
+while :; do
+    iface=lo
+    # A built-in dummy driver creates dummy0 itself; the NIC is the one with a bus device.
+    for nic in /sys/class/net/*; do
+        [ -e "$nic/device" ] && { iface=${nic##*/}; break; }
+    done
+    [ "$iface" != lo ] && break
+    [ "$t" -ge 100 ] && break
+    sleep 0.1
+    t=$((t + 1))
+done
+[ "$iface" = lo ] && echo "MINI-INFO no NIC: nets=$(ls /sys/class/net) $(dmesg | grep -i -E 'virtio|pci 0000' | head -5 | tr '\n' ';')"
+[ -e "/sys/class/net/$iface/device" ] || { echo "MINI-INFO failed at line $LINENO"; finish error; }
+export REPRO_IFACE="$iface"
+
+# The second UART carries commands while ttyS0 remains the evidence stream.
+if [ -c /dev/ttyS1 ] && stty -F /dev/ttyS1 -echo -onlcr; then
+    (sh </dev/ttyS1 >/dev/ttyS1 2>&1) &
+else
+    echo "MINI-INFO no second UART; control shell unavailable"
+fi
+if [ "$queues" -gt 0 ]; then
+    if command -v ethtool >/dev/null; then
+        ethtool -L "$iface" combined "$queues" || echo "MINI-INFO ethtool could not set guest queue count"
+    else
+        echo "MINI-INFO ethtool unavailable; guest uses driver-selected queues"
+    fi
+fi
+
+if [ "$cycles" -eq 0 ] && [ "$nlrace" -eq 0 ] && [ "$nlc" -eq 0 ] && [ "$nlgod" -eq 0 ] && [ -z "$nlxargs" ] && [ "$selftest" -eq 0 ]; then
+(
+    previous=
+    : >/run/monitor-ready
+    while :; do
+        { IFS= read -r carrier < "$nic/carrier"; } 2>/dev/null || continue
+        IFS= read -r oper < "$nic/operstate" || continue
+        if [ "$carrier/$oper" != "$previous" ]; then
+            # printk gives sub-millisecond monotonic timestamps even when /proc/uptime is coarse.
+            echo "<6>MINI-LINK $iface $carrier $oper" >/dev/kmsg
+            previous="$carrier/$oper"
+        fi
+    done
+) &
+fi
+while [ "$cycles" -eq 0 ] && [ "$nlrace" -eq 0 ] && [ "$nlc" -eq 0 ] && [ "$nlgod" -eq 0 ] && [ -z "$nlxargs" ] && [ "$selftest" -eq 0 ] && [ ! -e /run/monitor-ready ]; do sleep 0.001; done
+echo "MINI-READY $iface"
+ip link set dev "$iface" up || { echo "MINI-INFO failed at line $LINENO"; finish error; }
+
+# nlrace.c on a dummy device (kernel taint recorded first).
+if [ "$nlc" -gt 0 ]; then
+    echo "NLC-TAINT-BEFORE $(cat /proc/sys/kernel/tainted)"
+    [ -e /modules/dummy.ko ] && insmod /modules/dummy.ko
+    echo "NLC-TAINT $(cat /proc/sys/kernel/tainted)"
+    i=1
+    while [ "$i" -le "$nlcruns" ]; do
+        if [ -n "$nlcflood" ]; then fl="-f $nlcflood"; else fl=; fi
+        echo "NLC-START $i $(cut -d' ' -f1 /proc/uptime)"
+        /bin/nlrace-c -t "$nlc" $fl >/tmp/nlc.out 2>&1
+        rc=$?
+        while IFS= read -r l; do echo "NLC-LINE $i $(cut -d' ' -f1 /proc/uptime) $l"; done </tmp/nlc.out
+        echo "NLC-RUN $i $(cut -d' ' -f1 /proc/uptime) rc=$rc"
+        i=$((i + 1))
+    done
+    echo "NLC-TAINT-END $(cat /proc/sys/kernel/tainted)"
+    [ "$nlgod" -gt 0 ] || finish ok
+fi
+
+# Run the deterministic getlink selftest (installed as /bin/nlrace) repeatedly and record its TAP lines.
+if [ "$selftest" -gt 0 ]; then
+    echo "ST-TAINT-BEFORE $(cat /proc/sys/kernel/tainted)"
+    i=1
+    while [ "$i" -le "$selftest" ]; do
+        /bin/nlrace >/tmp/st.out 2>&1
+        rc=$?
+        echo "ST-RUN $i rc=$rc $(grep -E '^(not )?ok|SKIP' /tmp/st.out | tr '\n' ';')"
+        i=$((i + 1))
+    done
+    echo "ST-TAINT-END $(cat /proc/sys/kernel/tainted)"
+    finish ok
+fi
+
+# Run /bin/nlrace with the given arguments and record its exit status.
+if [ -n "$nlxargs" ]; then
+    echo "NLX-TAINT-BEFORE $(cat /proc/sys/kernel/tainted)"
+    [ -e /modules/dummy.ko ] && insmod /modules/dummy.ko
+    echo "NLX-TAINT $(cat /proc/sys/kernel/tainted)"
+    /bin/nlrace $(echo "$nlxargs" | tr ',' ' ') >/tmp/nlx.json 2>/tmp/nlx.err
+    rc=$?
+    echo "NLX-RESULT rc=$rc $(tr -d '\n ' </tmp/nlx.json | sed 's/"first_violation.*"dev"/"dev"/')"
+    echo "NLX-TAINT-END $(cat /proc/sys/kernel/tainted)"
+    finish ok
+fi
+
+# Go nlrace for a fixed duration, ten times, with each progress line timestamped.
+if [ "$nlgod" -gt 0 ]; then
+    echo "NLGO-TAINT-BEFORE $(cat /proc/sys/kernel/tainted)"
+    [ -e /modules/dummy.ko ] && insmod /modules/dummy.ko
+    echo "NLGO-TAINT $(cat /proc/sys/kernel/tainted)"
+    i=1
+    while [ "$i" -le "$nlgoruns" ]; do
+        echo "NLGO-START $i $(cut -d' ' -f1 /proc/uptime)"
+        /bin/nlrace -create -dev nlrace0 -toggle carrier -flooders 4 -duration "${nlgod}s" -json 2>&1 >/tmp/nlgo.json | while IFS= read -r l; do echo "NLGO-LINE $i $(cut -d' ' -f1 /proc/uptime) $l"; done
+        echo "NLGO-RUN $i $(cut -d' ' -f1 /proc/uptime) $(tr -d '\n ' </tmp/nlgo.json | sed 's/"first_violation.*"dev"/"dev"/')"
+        i=$((i + 1))
+    done
+    finish ok
+fi
+
+# Measure rtnetlink reply ordering on the real virtio NIC: toggling the link
+# while flooding RTM_GETLINK on the subscribed socket.
+if [ "$nlrace" -gt 0 ]; then
+    if [ "$nldummy" = 1 ]; then
+        echo "NLRACE-TAINT-BEFORE $(cat /proc/sys/kernel/tainted)"
+        [ -e /modules/dummy.ko ] && insmod /modules/dummy.ko
+        echo "NLRACE-TAINT $(cat /proc/sys/kernel/tainted)"
+        # The published nlrace has only the getlink mode; the other modes
+        # need the unpublished netns build, which accepts -mode.
+        modearg=
+        [ "$nlmode" != getlink ] && modearg="-mode $nlmode"
+        out=$(/bin/nlrace -create -dev nlrace0 -toggle carrier $modearg -flooders "$nlflood" -n "$nlrace" -json 2>/dev/null | tr -d '\n ')
+    else
+        out=$(/bin/nlrace -dev "$iface" -toggle updown -flooders "$nlflood" -n "$nlrace" -json 2>/dev/null | tr -d '\n ')
+    fi
+    echo "NLRACE-RESULT $(uname -r) dummy=$nldummy $out"
+    finish ok
+fi
+
+# Stress mode: bounce the link (optionally renaming it while down, as udev does)
+# and require carrier to return each time; a miss is the failure being hunted.
+if [ "$cycles" -gt 0 ]; then
+    name=$iface
+    i=0
+    while [ "$i" -lt "$cycles" ]; do
+        ip link set dev "$name" down || { echo "MINI-INFO failed at line $LINENO"; finish error; }
+        if [ "$rename" = 1 ]; then
+            new=rn$((i % 2))
+            ip link set dev "$name" name "$new" || { echo "MINI-INFO failed at line $LINENO"; finish error; }
+            name=$new
+        fi
+        ip link set dev "$name" up || { echo "MINI-INFO failed at line $LINENO"; finish error; }
+        t=0
+        until [ "$(cat "/sys/class/net/$name/carrier" 2>/dev/null)" = 1 ] || [ "$t" -ge 100 ]; do
+            sleep 0.005
+            t=$((t + 1))
+        done
+        if [ "$(cat "/sys/class/net/$name/carrier" 2>/dev/null)" != 1 ]; then
+            echo "MINI-CYCLE-FAIL $i $name"
+            finish fail
+        fi
+        i=$((i + 1))
+    done
+    finish ok
+fi
+if timeout "$lease" udhcpc -i "$iface" -n -q -f -t "$lease" -T 1 -s /run/dhcp &&
+    ip -4 addr show dev "$iface" | grep -q 'inet '; then
+    finish ok
+fi
+finish fail

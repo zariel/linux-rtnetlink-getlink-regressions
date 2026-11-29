@@ -1,0 +1,30 @@
+kernel	test	run_id	taint(before/after-dummy/end)	result	host
+v7.4-rc4	nlrace-ext-v2 -create,-mode,netns,-n,20000,-json	20261127T013928Z-8f994422aa2a	0/0/0	NLX-RESULT rc=0 {"kernel":"7.4.0-rc4","iterations":20000,"violations":47,"rate":0.00235,"dev":"nlrace0","flooders":4,"toggle":"move","mode":"netns"}	debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix	build-seconds	-	-	268	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix	nlrace-c-v2 -t 60 -f 2 (run 1)	20261127T014645Z-d731995d810f	0/0/0	rounds=1824301 violations=0 exit=0 debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix	nlrace-c-v2 -t 60 -f 2 (run 2)	20261127T014645Z-d731995d810f	0/0/0	rounds=2078894 violations=0 exit=0 debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix	nlrace-c-v2 -t 60 -f 2 (run 3)	20261127T014645Z-d731995d810f	0/0/0	rounds=2118943 violations=0 exit=0 debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix	nlrace-c-v2 -t 60 -f 2 (run 4)	20261127T014645Z-d731995d810f	0/0/0	rounds=2100027 violations=0 exit=0 debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix	nlrace-c-v2 -t 60 -f 2 (run 5)	20261127T014645Z-d731995d810f	0/0/0	rounds=2060141 violations=0 exit=0 debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix	nlrace-go-v2 -create,-flooders,4,-n,30000,-json	20261127T015151Z-ef9f92ec0832	0/0/0	NLX-RESULT rc=0 {"kernel":"7.4.0-rc4","iterations":30000,"violations":0,"rate":0,"dev":"nlrace0","flooders":4,"toggle":"carrier"}	debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix	nlrace-go-v2 -create,-flooders,0,-n,10000,-json	20261127T020418Z-84402d418f9e	0/0/0	NLX-RESULT rc=0 {"kernel":"7.4.0-rc4","iterations":10000,"violations":0,"rate":0,"dev":"nlrace0","flooders":0,"toggle":"carrier"}	debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix	nlrace-ext-v2 -create,-mode,netns,-n,20000,-json	20261127T020947Z-f24540ffda61	0/0/0	NLX-RESULT rc=0 {"kernel":"7.4.0-rc4","iterations":20000,"violations":0,"rate":0,"dev":"nlrace0","flooders":4,"toggle":"move","mode":"netns"}	debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	build-seconds	-	-	342	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	config CONFIG_DEBUG_KERNEL	-	-	CONFIG_DEBUG_KERNEL=y	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	config CONFIG_PROVE_LOCKING	-	-	CONFIG_PROVE_LOCKING=y	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	config CONFIG_DEBUG_LOCKDEP	-	-	CONFIG_DEBUG_LOCKDEP=y	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	config CONFIG_LOCKDEP	-	-	CONFIG_LOCKDEP=y	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	config CONFIG_DEBUG_ATOMIC_SLEEP	-	-	CONFIG_DEBUG_ATOMIC_SLEEP=y	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	config CONFIG_KASAN	-	-	CONFIG_KASAN=y	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	config CONFIG_KASAN_GENERIC	-	-	CONFIG_KASAN_GENERIC=y	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	config CONFIG_KASAN_INLINE	-	-	CONFIG_KASAN_INLINE=y	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	config CONFIG_DEBUG_NET	-	-	CONFIG_DEBUG_NET=y	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	config CONFIG_PROVE_RCU	-	-	CONFIG_PROVE_RCU=y	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	nlrace-c-v2 -t 60 -f 2 (run 1)	20261127T021815Z-39e59fccb263	0/0/0	rounds=179877 violations=0 exit=0 debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	nlrace-c-v2 -t 60 -f 2 (run 2)	20261127T021815Z-39e59fccb263	0/0/0	rounds=181101 violations=0 exit=0 debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	nlrace-c-v2 -t 60 -f 2 (run 3)	20261127T021815Z-39e59fccb263	0/0/0	rounds=176506 violations=0 exit=0 debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	nlrace-c-v2 -t 60 -f 2 (run 4)	20261127T021815Z-39e59fccb263	0/0/0	rounds=188613 violations=0 exit=0 debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	nlrace-c-v2 -t 60 -f 2 (run 5)	20261127T021815Z-39e59fccb263	0/0/0	rounds=187482 violations=0 exit=0 debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	nlrace-go-v2 -create,-flooders,4,-n,30000,-json	20261127T022323Z-36a60ca91aa6	0/0/0	NLX-RESULT rc=0 {"kernel":"7.4.0-rc4","iterations":30000,"violations":0,"rate":0,"dev":"nlrace0","flooders":4,"toggle":"carrier"}	debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	nlrace-go-v2 -create,-flooders,0,-n,10000,-json	20261127T023709Z-88933c09dbda	0/0/0	NLX-RESULT rc=0 {"kernel":"7.4.0-rc4","iterations":10000,"violations":0,"rate":0,"dev":"nlrace0","flooders":0,"toggle":"carrier"}	debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix-debug	nlrace-ext-v2 -create,-mode,netns,-n,20000,-json	20261127T024250Z-22af777afd74	0/0/0	NLX-RESULT rc=0 {"kernel":"7.4.0-rc4","iterations":20000,"violations":0,"rate":0,"dev":"nlrace0","flooders":4,"toggle":"move","mode":"netns"}	debug-pattern-lines=0	20 vCPU, L1 6.18.64 mitigations=off

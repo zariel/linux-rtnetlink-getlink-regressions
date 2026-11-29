@@ -1,0 +1,114 @@
+{
+  "unavailable": {},
+  "hit_id": 7,
+  "kernel_release": "7.3.4-300.fc45.x86_64",
+  "device_lookup": "init_net",
+  "net_device": {
+    "name": "enp1s0",
+    "ifindex": 2,
+    "state": 3,
+    "flags": 4099,
+    "gflags": 0,
+    "operstate": 6,
+    "link_mode": 0,
+    "carrier_up_count": 1,
+    "carrier_down_count": 1,
+    "state_bits": {
+      "START": true,
+      "PRESENT": true,
+      "NOCARRIER": false,
+      "LINKWATCH_PENDING": false,
+      "DORMANT": false
+    },
+    "derived_flags": 69699,
+    "link_watch_list_empty": true
+  },
+  "linkwatch": {
+    "lweventlist_empty": true,
+    "linkwatch_flags": 0,
+    "linkwatch_work_pending": false
+  },
+  "virtnet_info": {
+    "status": 1,
+    "config_work_pending": false
+  },
+  "virtio_device": {
+    "config_core_enabled": true,
+    "config_driver_disabled": false,
+    "config_change_pending": false,
+    "failed": false
+  },
+  "offsets": {
+    "net_device": {
+      "name": 288,
+      "dev_list": 344,
+      "dev_addr": 1168,
+      "ifindex": 224,
+      "state": 168,
+      "flags": 176,
+      "gflags": 480,
+      "operstate": 792,
+      "link_mode": 796,
+      "carrier_up_count": 744,
+      "carrier_down_count": 748,
+      "link_watch_list": 1496,
+      "priv": 2816
+    },
+    "net": {
+      "dev_base_head": 512
+    },
+    "list_head": {
+      "next": 0,
+      "prev": 8
+    },
+    "delayed_work": {
+      "work": 0
+    },
+    "work_struct": {
+      "data": 0
+    },
+    "virtnet_info": {
+      "dev": 16,
+      "vdev": 0,
+      "status": 40,
+      "config_work": 112
+    },
+    "virtio_device": {
+      "priv": 872,
+      "config_core_enabled": 5,
+      "config_driver_disabled": 6,
+      "config_change_pending": 7,
+      "failed": 4
+    }
+  },
+  "host": {
+    "libvirt_link": "up",
+    "tap": {
+      "name": "vnet0",
+      "flags": [
+        "BROADCAST",
+        "MULTICAST",
+        "UP",
+        "LOWER_UP"
+      ],
+      "operstate": "UNKNOWN",
+      "admin_up": true,
+      "lower_up": true,
+      "bridge_port_state": "forwarding"
+    }
+  },
+  "networkd": {
+    "tail": [
+      "[    0.023441] Kernel command line: console=ttyS0,115200n8 root=/dev/vda rootfstype=squashfs ro ip=:::::enp1s0:dhcp systemd.wants=systemd-network-generator.service systemd.wants=systemd-networkd.service systemd.log_level=info systemd.log_target=console systemd.show_status=0 loglevel=6",
+      "[    0.023652] Unknown kernel command line parameters \"ip=:::::enp1s0:dhcp\", will be passed to user space.",
+      "[    9.759679] systemd-networkd[513]: enp1s0: Interface name change detected, renamed to eth0.",
+      "[    9.765392] systemd-networkd[513]: eth0: Interface name change detected, renamed to enp1s0.",
+      "[    9.772368] systemd-networkd[513]: enp1s0: Configuring with /run/systemd/network/70-enp1s0.network.",
+      "[    9.778299] systemd-networkd[513]: enp1s0: Link UP",
+      "[    9.787287] systemd-networkd[513]: enp1s0: Gained carrier",
+      "[    9.797893] systemd-networkd[513]: enp1s0: Lost carrier"
+    ],
+    "last_carrier": "Lost carrier"
+  },
+  "class": "A"
+}

@@ -1,0 +1,33 @@
+--- a/net/core/rtnetlink.c	2026-11-10 18:10:10.000000000 +0000
++++ a/net/core/rtnetlink.c	2026-11-26 22:19:20.688228945 +0000
+@@ -17,6 +17,7 @@
+ #include <linux/module.h>
+ #include <linux/types.h>
+ #include <linux/socket.h>
++#include <linux/delay.h>
+ #include <linux/kernel.h>
+ #include <linux/timer.h>
+ #include <linux/string.h>
+@@ -4361,9 +4362,6 @@
+ 				       0, NULL, 0, netnsid, GFP_KERNEL);
+ 
+ unlock:
+-	if (need_rtnl)
+-		rtnl_unlock();
+-
+ 	if (err < 0) {
+ 		kfree_skb(nskb);
+ 		if (err == -EMSGSIZE) {
+@@ -4378,6 +4376,12 @@
+ 	} else {
+ 		err = rtnl_unicast(nskb, net, NETLINK_CB(skb).portid);
+ 	}
++
++	/* Hold RTNL until the reply is queued so a later notification cannot overtake it. */
++	if (need_rtnl) {
++		rtnl_unlock();
++		msleep(50);
++	}
+ out:
+ 	netdev_put(dev, &dev_tracker);
+ 	if (netnsid >= 0)

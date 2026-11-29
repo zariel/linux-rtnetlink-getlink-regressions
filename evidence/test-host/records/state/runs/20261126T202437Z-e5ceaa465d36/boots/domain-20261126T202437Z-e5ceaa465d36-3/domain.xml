@@ -1,0 +1,45 @@
+<domain type='kvm'>
+  <name>{domain}-20261126T202437Z-e5ceaa465d36-3</name>
+  <uuid>{uuid}</uuid>
+  <memory unit='MiB'>1024</memory>
+  <vcpu>2</vcpu>
+  <os>
+    <type arch='x86_64' machine='q35'>hvm</type>
+    <kernel>{workdir}/os-checkout/_build/mkosi/runtime-root.vmlinuz</kernel>
+    <initrd>{workdir}/os-checkout/_build/mkosi/runtime-root.initrd</initrd>
+    <cmdline>console=ttyS0,115200n8 root=/dev/vda rootfstype=squashfs ro ip=:::::enp1s0:dhcp systemd.wants=systemd-network-generator.service systemd.wants=systemd-networkd.service systemd.log_level=info systemd.log_target=console systemd.show_status=0 loglevel=6</cmdline>
+  </os>
+  <features><acpi/><apic/></features>
+  <cpu mode='custom' match='exact'><model fallback='forbid'>qemu64</model></cpu>
+  <clock offset='utc'/>
+  <on_poweroff>destroy</on_poweroff>
+  <on_reboot>restart</on_reboot>
+  <on_crash>preserve</on_crash>
+  <devices>
+    <emulator>/run/libvirt/nix-emulators/qemu-system-x86_64</emulator>
+    <disk type='file' device='disk'>
+      <driver name='qemu' type='raw'/>
+      <source file='{workdir}/os-checkout/_build/mkosi/runtime-root.squashfs'/>
+      <target dev='vda' bus='virtio'/>
+      <readonly/>
+    </disk>
+    <disk type='file' device='disk'>
+      <driver name='qemu' type='qcow2'/>
+      <source file='{workdir}/state/runs/20261126T202437Z-e5ceaa465d36/boots/{domain}-20261126T202437Z-e5ceaa465d36-3/overlay.qcow2'/>
+      <target dev='vdb' bus='virtio'/>
+    </disk>
+    <interface type='network'>
+      <mac address='{mac}'/>
+      <source network='{domain}-20261126T202437Z-e5ceaa465d36'/>
+      <model type='virtio'/>
+      
+    </interface>
+    <serial type='pty'>
+      <log file='{workdir}/state/runs/20261126T202437Z-e5ceaa465d36/boots/{domain}-20261126T202437Z-e5ceaa465d36-3/console.log' append='on'/>
+      <target port='0'/>
+    </serial>
+    <console type='pty'><target type='serial' port='0'/></console>
+    
+    <memballoon model='none'/>
+  </devices>
+</domain>

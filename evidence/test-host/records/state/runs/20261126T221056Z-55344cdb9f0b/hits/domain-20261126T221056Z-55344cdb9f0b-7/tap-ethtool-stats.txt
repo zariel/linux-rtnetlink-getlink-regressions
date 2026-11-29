@@ -1,0 +1,3 @@
+no stats available
+
+ethtool -S vnet1629: exit status 94: no stats available

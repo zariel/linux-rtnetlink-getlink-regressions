@@ -1,0 +1,12 @@
+33:33:00:00:00:01 dev virbgl6580 self permanent
+01:00:5e:00:00:6a dev virbgl6580 self permanent
+33:33:00:00:00:6a dev virbgl6580 self permanent
+01:00:5e:00:00:01 dev virbgl6580 self permanent
+{mac} dev virbgl6580 vlan 1 master virbgl6580 permanent
+{mac} dev virbgl6580 master virbgl6580 permanent
+{mac} dev vnet1629 master virbgl6580 
+{mac} dev vnet1629 vlan 1 master virbgl6580 permanent
+{mac} dev vnet1629 master virbgl6580 permanent
+33:33:00:00:00:01 dev vnet1629 self permanent
+01:00:5e:00:00:01 dev vnet1629 self permanent
+33:33:ff:9f:0b:01 dev vnet1629 self permanent

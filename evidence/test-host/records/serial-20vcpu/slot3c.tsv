@@ -1,0 +1,6 @@
+kernel	flags	run_id	taint(before/after-dummy/end)	result	host
+v7.4-rc4	nlrace-c-v2 -t 60 -f 2 (run 1)	20261127T024828Z-c7719957ce97	0/0/0	rounds=1968157 violations=14 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4	nlrace-c-v2 -t 60 -f 2 (run 2)	20261127T024828Z-c7719957ce97	0/0/0	rounds=1865874 violations=18 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4	nlrace-c-v2 -t 60 -f 2 (run 3)	20261127T024828Z-c7719957ce97	0/0/0	rounds=1872410 violations=19 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4	nlrace-c-v2 -t 60 -f 2 (run 4)	20261127T024828Z-c7719957ce97	0/0/0	rounds=1944905 violations=21 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4	nlrace-c-v2 -t 60 -f 2 (run 5)	20261127T024828Z-c7719957ce97	0/0/0	rounds=1913845 violations=15 exit=1	20 vCPU, L1 6.18.64 mitigations=off

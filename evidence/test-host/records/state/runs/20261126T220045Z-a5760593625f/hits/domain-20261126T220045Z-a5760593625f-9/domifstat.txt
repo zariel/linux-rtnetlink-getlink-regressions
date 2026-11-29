@@ -1,0 +1,9 @@
+{mac} rx_bytes 1844
+{mac} rx_packets 22
+{mac} rx_errs 0
+{mac} rx_drop 0
+{mac} tx_bytes 446
+{mac} tx_packets 5
+{mac} tx_errs 0
+{mac} tx_drop 0
+

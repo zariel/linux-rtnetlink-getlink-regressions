@@ -1,0 +1,4 @@
+seq	kernel	run_id	class	since_boot_ms	taint_early	taint_end	fault_lines	snapd_lines
+1	736amp	20261127T055643Z-9fc98634ace1	ok	9129	0	0	0	1
+2	736amp	20261127T055658Z-a99e4d88534a	ok	9075	0	0	0	1
+3	736amp	20261127T055713Z-9e743f87e384	ok	9120	0	0	0	1

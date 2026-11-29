@@ -1,0 +1,6 @@
+{mac} master virbgl3529 
+{mac} vlan 1 master virbgl3529 permanent
+{mac} master virbgl3529 permanent
+33:33:00:00:00:01 self permanent
+01:00:5e:00:00:01 self permanent
+33:33:ff:5d:36:08 self permanent

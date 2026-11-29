@@ -1,0 +1,23 @@
+--- a/net/core/rtnetlink.c	2026-11-10 18:10:10.000000000 +0000
++++ a/net/core/rtnetlink.c	2026-11-26 20:45:44.186991179 +0000
+@@ -4361,9 +4361,6 @@
+ 				       0, NULL, 0, netnsid, GFP_KERNEL);
+ 
+ unlock:
+-	if (need_rtnl)
+-		rtnl_unlock();
+-
+ 	if (err < 0) {
+ 		kfree_skb(nskb);
+ 		if (err == -EMSGSIZE) {
+@@ -4378,6 +4375,10 @@
+ 	} else {
+ 		err = rtnl_unicast(nskb, net, NETLINK_CB(skb).portid);
+ 	}
++
++	/* Hold RTNL until the reply is queued so a later notification cannot overtake it. */
++	if (need_rtnl)
++		rtnl_unlock();
+ out:
+ 	netdev_put(dev, &dev_tracker);
+ 	if (netnsid >= 0)

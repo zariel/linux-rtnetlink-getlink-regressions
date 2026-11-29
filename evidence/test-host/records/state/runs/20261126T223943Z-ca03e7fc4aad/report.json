@@ -1,0 +1,80 @@
+{
+  "run_id": "20261126T223943Z-ca03e7fc4aad",
+  "profile": "ubuntu",
+  "requested_kernel": "7.3.4",
+  "net_stack": "networkmanager",
+  "started": "2026-11-26T22:39:43.923728153Z",
+  "finished": "2026-11-26T22:40:02.665328388Z",
+  "flags": [
+    "--state",
+    "{workdir}/state",
+    "--profile",
+    "ubuntu",
+    "--image",
+    "{workdir}/images/noble-server-cloudimg-amd64.img",
+    "--kernel-image",
+    "{workdir}/kbuild/out/amp/bzImage",
+    "--count",
+    "1",
+    "--concurrency",
+    "1",
+    "--timeout",
+    "150s"
+  ],
+  "network": {
+    "name": "{domain}-20261126T223943Z-ca03e7fc4aad",
+    "uuid": "{uuid}",
+    "bridge": "virbgl9011",
+    "subnet": "10.31.117.0/24"
+  },
+  "interface_xml": "\u003cinterface type='network'\u003e\n      \u003cmac address='{mac}'/\u003e\n      \u003csource network='{domain}-20261126T223943Z-ca03e7fc4aad'/\u003e\n      \u003cmodel type='virtio'/\u003e\n      \n    \u003c/interface\u003e",
+  "requested_boots": 1,
+  "concurrency": 1,
+  "memory_mib": 1024,
+  "vcpus": 2,
+  "requested_queues": 0,
+  "requested_vhost": "default",
+  "host_has_vhost_net": true,
+  "emulator": "QEMU emulator version 11.1.2\nCopyright (c) 2003-2026 Fabrice Bellard and the QEMU Project developers\n",
+  "virsh_version": "Compiled against library: libvirt 12.8.0\nUsing library: libvirt 12.8.0\nUsing API: QEMU 12.8.0\nRunning hypervisor: QEMU 11.1.2\nRunning against daemon: 12.8.0\n\n",
+  "host_kernel": "6.18.64",
+  "guest_image": "{workdir}/images/noble-server-cloudimg-amd64.img",
+  "counts": {
+    "boot-timeout": 0,
+    "error": 0,
+    "flap-recovered": 0,
+    "hit": 1,
+    "hit-nolink": 0,
+    "ok": 0
+  },
+  "iterations": [
+    {
+      "name": "{domain}-20261126T223943Z-ca03e7fc4aad-1",
+      "uuid": "{uuid}",
+      "iteration": 1,
+      "mac": "{mac}",
+      "class": "hit",
+      "since_boot_ms": 7465,
+      "gain_to_loss_ms": 4.649,
+      "guest_interface": "enp1s0",
+      "kernel": "7.3.4-glamp",
+      "frozen": true,
+      "effective_vhost": "on",
+      "qemu_netdev": "{\"type\":\"tap\",\"fd\":\"38\",\"vhost\":true,\"vhostfd\":\"44\",\"id\":\"hostnet0\"}",
+      "interface_xml": "\u003cinterface type='network'\u003e\n      \u003cmac address='{mac}'/\u003e\n      \u003csource network='{domain}-20261126T223943Z-ca03e7fc4aad'/\u003e\n      \u003cmodel type='virtio'/\u003e\n      \n    \u003c/interface\u003e",
+      "effective_queues": 1,
+      "started": "2026-11-26T22:39:46.256532534Z",
+      "wall_seconds": 16.405911845
+    }
+  ],
+  "hits": 1,
+  "synthetic_hits": 0,
+  "statistics": {
+    "samples": 1,
+    "rate": 1,
+    "wilson_95_lower": 0.20654931437723745,
+    "wilson_95_upper": 1
+  },
+  "wall_seconds": 18.741600235,
+  "boots_per_minute": 3.2014342023980324
+}

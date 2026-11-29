@@ -1,0 +1,25 @@
+{
+  "name": "{domain}-20261126T221056Z-9abaa6ca19d8-1",
+  "uuid": "{uuid}",
+  "iteration": 1,
+  "mac": "{mac}",
+  "class": "hit-nolink",
+  "reason": "no guest carrier or DHCP lease at the lease deadline",
+  "since_boot_ms": 51579,
+  "guest_interface": "enp1s0",
+  "kernel": "7.3.4-glamp",
+  "systemd": "262.1-1.fc45",
+  "effective_vhost": "on",
+  "qemu_netdev": "{\"type\":\"tap\",\"fd\":\"44\",\"vhost\":true,\"vhostfd\":\"70\",\"id\":\"hostnet0\"}",
+  "interface_xml": "\u003cinterface type='network'\u003e\n      \u003cmac address='{mac}'/\u003e\n      \u003csource network='{domain}-20261126T221056Z-9abaa6ca19d8'/\u003e\n      \u003cmodel type='virtio'/\u003e\n      \n    \u003c/interface\u003e",
+  "effective_queues": 1,
+  "started": "2026-11-26T22:11:01.342644308Z",
+  "wall_seconds": 462.837017902,
+  "probe": {
+    "action": "control",
+    "healed_untouched": false,
+    "untouched_seconds": 0,
+    "recovered": false,
+    "error": "context canceled"
+  }
+}

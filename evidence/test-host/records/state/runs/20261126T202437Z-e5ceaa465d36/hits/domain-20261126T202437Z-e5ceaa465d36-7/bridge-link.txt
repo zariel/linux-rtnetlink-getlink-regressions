@@ -1,0 +1,8 @@
+4: vnet0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbgl3529 state forwarding priority 32 cost 2 
+5: vnet1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbgl3529 state forwarding priority 32 cost 2 
+6: vnet2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbgl3529 state forwarding priority 32 cost 2 
+7: vnet3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbgl3529 state forwarding priority 32 cost 2 
+8: vnet4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbgl3529 state forwarding priority 32 cost 2 
+9: vnet5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbgl3529 state forwarding priority 32 cost 2 
+10: vnet6: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbgl3529 state forwarding priority 32 cost 2 
+11: vnet7: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbgl3529 state forwarding priority 32 cost 2 

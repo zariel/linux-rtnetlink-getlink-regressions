@@ -1,0 +1,24 @@
+[    5.437843] systemd[1]: Finished os-runtime-boot-signal.service - Emit {os} runtime boot signal.
+[    5.452421] systemd-networkd[611]: lo: Link UP
+[    5.455937] systemd-networkd[611]: lo: Gained carrier
+[    5.459072] systemd-logind[628]: Watching system buttons on /dev/input/event0 (Power Button)
+[    5.466404] systemd-logind[628]: Watching system buttons on /dev/input/event1 (AT Translated Set 2 keyboard)
+[    5.474449] systemd-logind[628]: New seat seat0.
+[    5.476585] systemd[1]: Started dbus-broker.service - D-Bus System Message Bus.
+[    5.478997] systemd[1]: Started systemd-logind.service - User Login Management.
+[    5.496213] systemd-networkd[611]: enp1s0: Interface name change detected, renamed to eth0.
+[    5.499312] systemd[1]: Started systemd-networkd.service - Network Management.
+[    5.504932] systemd[1]: Reached target network.target - Network.
+[    5.507233] dbus-broker-launch[634]: Ready
+[    5.508671] systemd[1]: Reached target network-online.target - Network is Online.
+[    5.512439] systemd-networkd[611]: eth0: Interface name change detected, renamed to enp1s0.
+[    5.514993] systemd-networkd[611]: enp1s0: Configuring with /etc/systemd/network/{test-network}.
+[    5.518060] systemd-networkd[611]: enp1s0: Link UP
+[    5.519808] systemd[1]: Starting gssproxy.service - GSSAPI Proxy Daemon...
+[    5.521932] systemd[1]: os-api-proxy.service - Provide publication-independent Kubernetes API access skipped, unmet condition check ConditionPathExists=/etc/os/api-proxy/config.json
+[    5.528119] systemd-networkd[611]: enp1s0: Gained carrier
+[    5.530557] systemd[1]: Started os-console.service - {os} operator console.
+[    5.533604] systemd-networkd[611]: enp1s0: Lost carrier
+[    5.535900] systemd[1]: Starting osc-agent.service - Run {os} node management agent...
+[    5.538994] systemd[1]: Starting rpc-statd-notify.service - Notify NFS peers of a restart...
+[    7.058967] systemd-networkd[611]: enp1s0: Gained IPv6LL

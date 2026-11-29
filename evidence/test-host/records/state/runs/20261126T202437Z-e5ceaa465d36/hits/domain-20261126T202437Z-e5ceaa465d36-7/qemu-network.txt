@@ -1,0 +1,4 @@
+net0: index=0,type=nic,model=virtio-net-pci,macaddr={mac}
+ \ hostnet0: index=0,type=tap,fd=51
+
+

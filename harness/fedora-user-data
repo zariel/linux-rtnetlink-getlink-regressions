@@ -1,0 +1,45 @@
+#cloud-config
+# SPDX-License-Identifier: GPL-2.0
+package_update: false
+package_upgrade: false
+disable_root: false
+ssh_pwauth: false
+write_files:
+  - path: /etc/systemd/system/serial-getty@ttyS0.service.d/repro.conf
+    content: |
+      [Service]
+      ExecStart=
+      ExecStart=-/sbin/agetty --autologin root --keep-baud 115200,38400,9600 %I $TERM
+  - path: /etc/systemd/system/repro-network-log.service
+    content: |
+      [Service]
+      ExecStart=/usr/bin/journalctl -b --no-tail -f -o short-monotonic -u @NETWORK_UNIT@
+      StandardOutput=tty
+      TTYPath=/dev/ttyS0
+runcmd:
+  - |
+    systemctl daemon-reload
+    systemctl enable --now serial-getty@ttyS0.service
+    systemctl restart serial-getty@ttyS0.service
+    exec >/dev/ttyS0 2>&1
+    printf 'FEDORA-KERNEL %s\n' "$(uname -r)"
+    systemctl --version | head -1
+    if [ '@STACK@' = networkd ]; then
+      if ! command -v networkctl >/dev/null; then
+        echo 'FEDORA-ERROR systemd-networkd must already be installed in the image'
+        exit 1
+      fi
+      mkdir -p /etc/systemd/network
+      printf '[Match]\nName=en* eth*\n[Network]\nDHCP=yes\nIPv6AcceptRA=yes\n' >/etc/systemd/network/10-repro.network
+      systemctl disable --now NetworkManager.service
+      systemctl enable --now systemd-networkd.service || { echo 'FEDORA-ERROR starting systemd-networkd'; exit 1; }
+    fi
+    systemctl start repro-network-log.service
+    for dev in /sys/class/net/*; do
+      [ "${dev##*/}" = lo ] || printf 'FEDORA-READY %s\n' "${dev##*/}"
+      if [ '@STACK@' = networkmanager ]; then
+        ip -4 -o address show dev "${dev##*/}" scope global | while read -r lease; do
+          echo "FEDORA-LEASE $lease"
+        done
+      fi
+    done

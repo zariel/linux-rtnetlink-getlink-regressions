@@ -1,0 +1,1 @@
+1690: vnet1629: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master virbgl6580 state forwarding priority 32 cost 2 

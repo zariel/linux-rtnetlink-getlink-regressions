@@ -1,0 +1,283 @@
+From b4cf664b3ae3122891ce6157918dde8eeadb8dde Mon Sep 17 00:00:00 2001
+From: Reporter <reporter@example.invalid>
+Date: Fri, 27 Nov 2026 00:39:40 +0000
+Subject: [PATCH net 1/2] rtnetlink: build full rtnl_getlink() replies in one
+ RTNL section
+
+Until the commit below, RTM_GETLINK was an RTNL-locked doit:
+rtnetlink_rcv_msg() held RTNL while rtnl_getlink() looked the device up
+in the target netns, built the reply and passed it to rtnl_unicast().
+Unregistering, renaming or moving a device requires RTNL, and
+rtmsg_ifinfo() builds and sends link notifications in one RTNL hold. A
+successful reply therefore described the device that the requested
+ifindex or name resolved to when the reply was built, and a reply and
+such notifications addressed to the same socket were enqueued in the
+order in which they were built.
+
+That commit made the handler RTNL_FLAG_DOIT_UNLOCKED so that
+RTEXT_FILTER_NAME_ONLY requests could skip RTNL. For requests that
+still need RTNL, it left the lookup in an RCU section that ends before
+rtnl_lock(), and the send after rtnl_unlock(). Two regressions were
+reproduced and a third follows from the code:
+
+1. Reply after a newer notification. A notifier that was waiting for
+   RTNL runs between rtnl_fill_ifinfo() and rtnl_unicast():
+
+     CPU0 (RTM_GETLINK)                 CPU1 (linkwatch or RTM_SETLINK)
+     rtnl_lock()
+     rtnl_fill_ifinfo()  [carrier off]
+     rtnl_unlock()
+                                        rtnl_lock()
+                                        netif_state_change()
+                                          rtmsg_ifinfo()  [carrier on]
+                                        rtnl_unlock()
+     rtnl_unicast()      [carrier off]
+
+   systemd-networkd uses RTM_GETLINK during link initialisation to
+   catch up with pending RTM_NEWLINK messages
+   (src/network/networkd-link.c) and applies the reply as the current
+   state, so such a reply can leave it recording a link as having no
+   carrier although the preceding notification reported carrier. That
+   is consistent with the VM boots where this was found: the console
+   showed the link gain carrier and then lose it, and DHCP did not
+   start. That networkd acted on a stale reply is inferred from the
+   networkd source, since no failing boot was traced. The
+   reply-after-notification order itself is shown by the reproducer
+   and the delayed-kernel comparison described below.
+
+2. Reply for a device that has left the netns. The request sleeps on
+   RTNL holding only a device reference. That commit checked nothing
+   once it owned the lock, and the dev_isalive() check added there
+   by commit f3c496105472 ("rtnetlink: use dev_isalive() in
+   rtnl_getlink()"), since renamed netif_is_alive(), tests reg_state
+   alone. __dev_change_net_namespace() leaves reg_state at
+   NETREG_REGISTERED, so when the device was moved meanwhile, the
+   reply carries the ifindex, name and attributes the device has in
+   its new netns.
+
+3. Reply for a device that has lost the requested name. In the same
+   way, a request by name can be answered with a device that was
+   renamed while the request waited. This was found by reading the
+   code and has not been reproduced.
+
+Build every reply that needs RTNL in one RTNL critical section again:
+look the device up after rtnl_lock(), and send the reply before
+rtnl_unlock(). This restores the previous behaviour for replies built
+under RTNL without enumerating what may have changed across the lock.
+It makes the netif_is_alive() check unnecessary: a device found in
+the netns tables under RTNL is registered, since
+unregister_netdevice_many_notify() unlists a device before it marks
+it NETREG_UNREGISTERING, without releasing RTNL in between.
+
+nlmsg_unicast() passes MSG_DONTWAIT, so the send does not wait for
+space in the receive buffer, and the reply skb is new and unshared.
+The send adds the netlink trim, socket filter, tap, enqueue and wakeup
+to the RTNL hold of a successful request. rtnl_stats_get() is an
+existing RTNL-locked doit that calls rtnl_unicast() in the same way.
+
+The ordering restored is the enqueue order, on one socket, between a
+single-link reply built under RTNL and notifications that are built
+and sent in one RTNL hold. It does not make the content of a message
+atomic: a driver changes the carrier bit without RTNL, also between
+the reads of ifi_flags and IFLA_CARRIER. Notifications sent without
+RTNL, such as the bridge port state changes sent from the STP timers
+and wireless extension events, were not ordered against replies before
+the commit below and are not now. Multipart dumps are not ordered
+either, since netlink_dump() queues each skb after the dump callback
+has released RTNL.
+
+RTEXT_FILTER_NAME_ONLY requests keep the RCU lookup and take no RTNL.
+A reply built that way comes from a device that can be moved or
+renamed after the lookup, and remains unordered: it contains
+ifi_flags, so it can report a carrier state older than a notification
+already received. No mainline release has ordered these replies. The
+device reference these requests take is dropped as soon as the reply
+is filled. A name-only request that falls back to RTNL after -EMSGSIZE
+now looks the device up again and is sent before unlocking like any
+other reply built under RTNL.
+
+The ordering regression was triggered in CI testing: VM boots of a 7.3
+kernel under systemd-networkd intermittently lost carrier just after
+gaining it and got no DHCP lease. Source analysis pointed at the
+unlocked window before rtnl_unicast(), and a reproducer confirmed it.
+The netns regression was discovered by an AI code review agent reading
+the series that contains e896e5c0734b, and was confirmed with a second
+reproducer. Both reproducers run on unmodified kernel.org builds in a
+VM, with no kernel change and no error injection, and both bisect to
+e896e5c0734b: each shows its regression there and not on its parent,
+00888feb6014.
+
+The ordering reproducer, nlrace.c [1], uses
+one socket subscribed to RTNLGRP_LINK that sends RTM_GETLINK for a
+dummy device whose carrier another thread toggles, and counts replies
+queued after a notification built from newer state. The netns
+reproducer sends RTM_GETLINK by name in one netns while a dummy
+device moves between that netns and another, and counts successful
+replies that carry the ifindex the device has in the other netns; it
+counted 6 in 5,000 iterations on the regressing commit and none in 5,000
+on its parent. It is at [2].
+
+The effect on networkd was checked with modified kernels that widen
+the window. v7.3.6 with msleep(50) inserted between rtnl_unlock() and
+rtnl_unicast() lost DHCP on 17 of 100 boots of a stock Ubuntu 24.04
+guest (systemd-networkd 255.4). The same kernel with a v7.3 backport of
+this change and the same delay, which then follows the send, lost DHCP
+on none of 100 boots.
+
+Testing, on v7.4-rc4 against v7.4-rc4 with this patch, with the
+same config, host and binaries: nlrace.c saw 8 to 20 inversions in
+each of five 60-second runs, against none in any run, and the netns
+reproducer counted 47 foreign replies in 20,000 iterations, against
+none. A build with lockdep, PROVE_RCU, KASAN and DEBUG_ATOMIC_SLEEP
+ran the same reproducers with this patch with no lockdep, KASAN, RCU
+or might-sleep report and stayed untainted. The selftest added in 2/2
+failed in each of 20 runs on the regressing commit and on v7.4-rc4, and
+passed in each of 20 runs with this change. There is no deterministic
+selftest for the ordering, and no other kernel selftests were run.
+
+AI assistance: the investigation, the reproducers, the fix, the
+selftest and these commit messages were produced by AI tools directed
+by the submitter: Claude Opus 5.5, Claude Fable 5.2 and Claude Sonnet
+5.5 (Anthropic), and OpenAI gpt-6.2-sol and gpt-6.2-astra via Codex.
+Claude Fable 5.2 found the netns regression in its review of the
+series and designed the fix, and gpt-6.2-astra reviewed it. The
+submitter reproduced both regressions on a bare-metal machine, reviewed
+nlrace.c, and read rtnl_getlink() and __dev_change_net_namespace().
+
+Link: https://github.com/zariel/linux-rtnetlink-getlink-regressions/blob/main/nlrace/c/nlrace.c [1]
+Link: https://github.com/zariel/linux-rtnetlink-getlink-regressions/tree/main/nlrace/go-netns [2]
+Fixes: e896e5c0734b ("rtnetlink: do not acquire RTNL in rtnl_getlink() with RTEXT_FILTER_NAME_ONLY")
+Cc: stable@vger.kernel.org
+Closes: [PENDING: lore link to mail 1]
+Closes: [PENDING: lore link to mail 2]
+---
+ net/core/rtnetlink.c | 73 +++++++++++++++++++++++++++-----------------
+ 1 file changed, 45 insertions(+), 28 deletions(-)
+
+diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
+index e141340172..bdb054211c 100644
+--- a/net/core/rtnetlink.c
++++ b/net/core/rtnetlink.c
+@@ -4316,9 +4316,9 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	struct net *net = sock_net(skb->sk);
+ 	struct nlattr *tb[IFLA_MAX + 1];
+ 	netdevice_tracker dev_tracker;
+-	struct net_device *dev = NULL;
+ 	struct net *tgt_net = net;
+ 	u32 ext_filter_mask = 0;
++	struct net_device *dev;
+ 	struct ifinfomsg *ifm;
+ 	struct sk_buff *nskb;
+ 	int netnsid = -1;
+@@ -4344,29 +4344,25 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		ext_filter_mask = nla_get_u32(tb[IFLA_EXT_MASK]);
+ 
+ 	ifm = nlmsg_data(nlh);
+-	rcu_read_lock();
+-	if (ifm->ifi_index > 0) {
+-		dev = dev_get_by_index_rcu(tgt_net, ifm->ifi_index);
+-	} else if (tb[IFLA_IFNAME] || tb[IFLA_ALT_IFNAME]) {
+-		dev = rtnl_dev_get_rcu(tgt_net, tb);
+-	} else {
+-		rcu_read_unlock();
++	if (ifm->ifi_index <= 0 && !tb[IFLA_IFNAME] && !tb[IFLA_ALT_IFNAME]) {
+ 		err = -EINVAL;
+ 		goto out;
+ 	}
+-	netdev_hold(dev, &dev_tracker, GFP_ATOMIC);
+-	rcu_read_unlock();
+-
+-	err = -ENODEV;
+-	if (dev == NULL)
+-		goto out;
+ 
+ 	need_rtnl = !(ext_filter_mask & RTEXT_FILTER_NAME_ONLY);
+ 
+ retry:
+ 	if (need_rtnl) {
++		/* Look the device up under the lock the reply is built under:
++		 * RTNL keeps it registered in tgt_net, with the requested
++		 * ifindex or name, until the reply is complete.
++		 */
+ 		rtnl_lock();
+-		if (!netif_is_alive(dev)) {
++		if (ifm->ifi_index > 0)
++			dev = __dev_get_by_index(tgt_net, ifm->ifi_index);
++		else
++			dev = rtnl_dev_get(tgt_net, tb);
++		if (!dev) {
+ 			err = -ENODEV;
+ 			nskb = NULL;
+ 			goto unlock;
+@@ -4378,6 +4374,18 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		 * already report carrier on, even if it doesn't work yet.
+ 		 */
+ 		linkwatch_sync_dev(dev);
++	} else {
++		rcu_read_lock();
++		if (ifm->ifi_index > 0)
++			dev = dev_get_by_index_rcu(tgt_net, ifm->ifi_index);
++		else
++			dev = rtnl_dev_get_rcu(tgt_net, tb);
++		netdev_hold(dev, &dev_tracker, GFP_ATOMIC);
++		rcu_read_unlock();
++		if (!dev) {
++			err = -ENODEV;
++			goto out;
++		}
+ 	}
+ 
+ 	err = -ENOBUFS;
+@@ -4387,27 +4395,36 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 				       RTM_NEWLINK, NETLINK_CB(skb).portid,
+ 				       nlh->nlmsg_seq, 0, 0, ext_filter_mask,
+ 				       0, NULL, 0, netnsid, GFP_KERNEL);
++	if (!need_rtnl)
++		netdev_put(dev, &dev_tracker);
++	if (!err) {
++		/* rtmsg_ifinfo() builds and queues link notifications in one
++		 * RTNL hold. A reply built under RTNL is queued before the
++		 * lock is released, so that it cannot reach a socket listening
++		 * to RTNLGRP_LINK after such a notification that was built
++		 * later.
++		 */
++		err = rtnl_unicast(nskb, net, NETLINK_CB(skb).portid);
++		if (need_rtnl)
++			rtnl_unlock();
++		goto out;
++	}
+ 
+ unlock:
+ 	if (need_rtnl)
+ 		rtnl_unlock();
+ 
+-	if (err < 0) {
+-		kfree_skb(nskb);
+-		if (err == -EMSGSIZE) {
+-			if (!need_rtnl) {
+-				/* Some altnames were added, retry with RTNL. */
+-				need_rtnl = true;
+-				goto retry;
+-			}
+-			/* -EMSGSIZE implies BUG in if_nlmsg_size */
+-			WARN_ON_ONCE(1);
++	kfree_skb(nskb);
++	if (err == -EMSGSIZE) {
++		if (!need_rtnl) {
++			/* Some altnames were added, retry with RTNL. */
++			need_rtnl = true;
++			goto retry;
+ 		}
+-	} else {
+-		err = rtnl_unicast(nskb, net, NETLINK_CB(skb).portid);
++		/* -EMSGSIZE implies BUG in if_nlmsg_size */
++		WARN_ON_ONCE(1);
+ 	}
+ out:
+-	netdev_put(dev, &dev_tracker);
+ 	if (netnsid >= 0)
+ 		put_net(tgt_net);
+ 
+-- 
+2.54.0
+

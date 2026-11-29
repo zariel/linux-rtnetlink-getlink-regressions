@@ -1,0 +1,18 @@
+33:33:00:00:00:01 dev virbgl8478 self permanent
+01:00:5e:00:00:6a dev virbgl8478 self permanent
+33:33:00:00:00:6a dev virbgl8478 self permanent
+01:00:5e:00:00:01 dev virbgl8478 self permanent
+{mac} dev virbgl8478 vlan 1 master virbgl8478 permanent
+{mac} dev virbgl8478 master virbgl8478 permanent
+{mac} dev vnet1377 master virbgl8478 
+{mac} dev vnet1377 vlan 1 master virbgl8478 permanent
+{mac} dev vnet1377 master virbgl8478 permanent
+33:33:00:00:00:01 dev vnet1377 self permanent
+01:00:5e:00:00:01 dev vnet1377 self permanent
+33:33:ff:62:5f:01 dev vnet1377 self permanent
+{mac} dev vnet1380 master virbgl8478 
+fe:c3:36:a3:c2:00 dev vnet1380 vlan 1 master virbgl8478 permanent
+fe:c3:36:a3:c2:00 dev vnet1380 master virbgl8478 permanent
+33:33:00:00:00:01 dev vnet1380 self permanent
+01:00:5e:00:00:01 dev vnet1380 self permanent
+33:33:ff:a3:c2:00 dev vnet1380 self permanent

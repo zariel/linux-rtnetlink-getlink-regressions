@@ -1,0 +1,33 @@
+kernel	flags	run_id	taint(before/after-dummy/end)	result	host
+v7.4-rc4	nlrace-c-v3 -t 60 -f 2 (run 1)	20261127T103535Z-145da4d3c01f	0/0/0	rounds=1800619 violations=15 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4	nlrace-c-v3 -t 60 -f 2 (run 2)	20261127T103535Z-145da4d3c01f	0/0/0	rounds=1934081 violations=14 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4	nlrace-c-v3 -t 60 -f 2 (run 3)	20261127T103535Z-145da4d3c01f	0/0/0	rounds=1891283 violations=8 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4	nlrace-c-v3 -t 60 -f 2 (run 4)	20261127T103535Z-145da4d3c01f	0/0/0	rounds=1844037 violations=20 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4	nlrace-c-v3 -t 60 -f 2 (run 5)	20261127T103535Z-145da4d3c01f	0/0/0	rounds=2023708 violations=19 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix	nlrace-c-v3 -t 60 -f 2 (run 1)	20261127T104040Z-10afa8851b07	0/0/0	rounds=1861325 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix	nlrace-c-v3 -t 60 -f 2 (run 2)	20261127T104040Z-10afa8851b07	0/0/0	rounds=1943521 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix	nlrace-c-v3 -t 60 -f 2 (run 3)	20261127T104040Z-10afa8851b07	0/0/0	rounds=1928016 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix	nlrace-c-v3 -t 60 -f 2 (run 4)	20261127T104040Z-10afa8851b07	0/0/0	rounds=1845045 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix	nlrace-c-v3 -t 60 -f 2 (run 5)	20261127T104040Z-10afa8851b07	0/0/0	rounds=1791135 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	nlrace-c-v3 -t 60 -f 2 (run 1)	20261127T104545Z-411fa04d75ce	0/0/0	rounds=1854728 violations=20 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	nlrace-c-v3 -t 60 -f 2 (run 2)	20261127T104545Z-411fa04d75ce	0/0/0	rounds=1898560 violations=25 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	nlrace-c-v3 -t 60 -f 2 (run 3)	20261127T104545Z-411fa04d75ce	0/0/0	rounds=1902464 violations=26 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	nlrace-c-v3 -t 60 -f 2 (run 4)	20261127T104545Z-411fa04d75ce	0/0/0	rounds=1869956 violations=31 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+mainline-bad	nlrace-c-v3 -t 60 -f 2 (run 5)	20261127T104545Z-411fa04d75ce	0/0/0	rounds=1848272 violations=29 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+mainline-good	nlrace-c-v3 -t 60 -f 2 (run 1)	20261127T105050Z-a9a0e88de985	0/0/0	rounds=2055763 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+mainline-good	nlrace-c-v3 -t 60 -f 2 (run 2)	20261127T105050Z-a9a0e88de985	0/0/0	rounds=2095607 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+mainline-good	nlrace-c-v3 -t 60 -f 2 (run 3)	20261127T105050Z-a9a0e88de985	0/0/0	rounds=2260320 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+mainline-good	nlrace-c-v3 -t 60 -f 2 (run 4)	20261127T105050Z-a9a0e88de985	0/0/0	rounds=2144735 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+mainline-good	nlrace-c-v3 -t 60 -f 2 (run 5)	20261127T105050Z-a9a0e88de985	0/0/0	rounds=2468855 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.3.6	nlrace-c-v3 -t 60 -f 2 (run 1)	20261127T105555Z-9cd68bc1c00a	0/0/0	rounds=2035992 violations=21 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+v7.3.6	nlrace-c-v3 -t 60 -f 2 (run 2)	20261127T105555Z-9cd68bc1c00a	0/0/0	rounds=2032275 violations=14 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+v7.3.6	nlrace-c-v3 -t 60 -f 2 (run 3)	20261127T105555Z-9cd68bc1c00a	0/0/0	rounds=1884237 violations=28 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+v7.3.6	nlrace-c-v3 -t 60 -f 2 (run 4)	20261127T105555Z-9cd68bc1c00a	0/0/0	rounds=1922614 violations=15 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+v7.3.6	nlrace-c-v3 -t 60 -f 2 (run 5)	20261127T105555Z-9cd68bc1c00a	0/0/0	rounds=2070471 violations=12 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+v6.18.65	nlrace-c-v3 -t 60 -f 2 (run 1)	20261127T110100Z-875deaa219f6	0/0/0	rounds=1850365 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+v6.18.65	nlrace-c-v3 -t 60 -f 2 (run 2)	20261127T110100Z-875deaa219f6	0/0/0	rounds=1902865 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+v6.18.65	nlrace-c-v3 -t 60 -f 2 (run 3)	20261127T110100Z-875deaa219f6	0/0/0	rounds=1876561 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+v6.18.65	nlrace-c-v3 -t 60 -f 2 (run 4)	20261127T110100Z-875deaa219f6	0/0/0	rounds=1836087 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+v6.18.65	nlrace-c-v3 -t 60 -f 2 (run 5)	20261127T110100Z-875deaa219f6	0/0/0	rounds=1840402 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4	nlrace-c-v3-ubsan -t 30 -f 2 (run 1)	20261127T110606Z-ff4ada357af0	0/0/0	rounds=960402 violations=14 exit=1	20 vCPU, L1 6.18.64 mitigations=off
+v7.4-rc4-fix	nlrace-c-v3-ubsan -t 30 -f 2 (run 1)	20261127T110640Z-715a9c4ee8d2	0/0/0	rounds=978959 violations=0 exit=0	20 vCPU, L1 6.18.64 mitigations=off

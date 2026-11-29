@@ -1,0 +1,4 @@
+ Interface   Type      Source                                   Model    MAC
+--------------------------------------------------------------------------------------------
+ vnet1671    network   {domain}-20261126T223943Z-ca03e7fc4aad   virtio   {mac}
+

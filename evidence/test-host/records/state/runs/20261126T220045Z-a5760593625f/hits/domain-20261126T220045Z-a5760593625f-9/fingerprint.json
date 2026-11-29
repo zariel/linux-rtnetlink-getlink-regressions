@@ -1,0 +1,46 @@
+{
+  "unavailable": {
+    "net_device": "vmlinux: pahole: type 'net_device' not found"
+  },
+  "hit_id": 9,
+  "kernel_release": "7.3.4-glamp",
+  "offsets": {},
+  "host": {
+    "libvirt_link": "up",
+    "tap": {
+      "name": "vnet1377",
+      "flags": [
+        "BROADCAST",
+        "MULTICAST",
+        "UP",
+        "LOWER_UP"
+      ],
+      "operstate": "UNKNOWN",
+      "admin_up": true,
+      "lower_up": true,
+      "bridge_port_state": "forwarding"
+    }
+  },
+  "networkd": {
+    "tail": [
+      "[   25.585539] systemd-networkd[493]: enp1s0: link_check_ready(): IPv6LL is not configured yet.",
+      "[   25.585556] systemd-networkd[493]: enp1s0: link_check_ready(): IPv6LL is not configured yet.",
+      "[   25.585572] systemd-networkd[493]: enp1s0: link_check_ready(): IPv6LL is not configured yet.",
+      "[   25.585587] systemd-networkd[493]: enp1s0: link_check_ready(): IPv6LL is not configured yet.",
+      "[   25.585644] systemd-networkd[493]: enp1s0: link_check_ready(): IPv6LL is not configured yet.",
+      "[   25.585662] systemd-networkd[493]: enp1s0: Flags change: -RUNNING -LOWER_UP",
+      "[   25.585680] systemd-networkd[493]: enp1s0: Lost carrier",
+      "[   25.585696] systemd-networkd[493]: enp1s0: link_check_ready(): IPv6LL is not configured yet.",
+      "[   25.585712] systemd-networkd[493]: enp1s0: LLDP Rx: Stopping LLDP client",
+      "[   26.093767] systemd-networkd[493]: enp1s0: Received new foreign address (configured): fe80::{eui64}/64 (valid forever, preferred forever), flags: permanent, scope: link",
+      "[   26.094855] systemd-networkd[493]: enp1s0: Gained IPv6LL",
+      "[   26.095523] systemd-networkd[493]: enp1s0: link_check_ready(): dynamic addressing protocols are enabled but none of them finished yet.",
+      "[   26.095861] systemd-networkd[493]: enp1s0: link_check_ready(): dynamic addressing protocols are enabled but none of them finished yet.",
+      "[   26.096463] systemd-networkd[493]: enp1s0: link_check_ready(): dynamic addressing protocols are enabled but none of them finished yet.",
+      "[   26.096750] systemd-networkd[493]: enp1s0: Ignoring received foreign route (configured): dst: fe80::{eui64}/128, src: n/a, gw: n/a, prefsrc: n/a, table: local(255), priority: 0, proto: kernel, scope: global, type: local, flags: n/a"
+    ],
+    "last_carrier": "Lost carrier"
+  },
+  "class": "unknown",
+  "reason": "net_device: vmlinux: pahole: type 'net_device' not found"
+}

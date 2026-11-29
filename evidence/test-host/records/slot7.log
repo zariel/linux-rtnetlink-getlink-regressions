@@ -1,0 +1,17 @@
+2026-11-27T10:35:35Z start v7.4-rc4 c-f2
+2026-11-27T10:40:40Z end v7.4-rc4 c-f2 harness-exit=0
+2026-11-27T10:40:40Z start v7.4-rc4-fix c-f2
+2026-11-27T10:45:45Z end v7.4-rc4-fix c-f2 harness-exit=0
+2026-11-27T10:45:45Z start mainline-bad c-f2
+2026-11-27T10:50:50Z end mainline-bad c-f2 harness-exit=0
+2026-11-27T10:50:50Z start mainline-good c-f2
+2026-11-27T10:55:55Z end mainline-good c-f2 harness-exit=0
+2026-11-27T10:55:55Z start v7.3.6 c-f2
+2026-11-27T11:01:00Z end v7.3.6 c-f2 harness-exit=0
+2026-11-27T11:01:00Z start v6.18.65 c-f2
+2026-11-27T11:06:05Z end v6.18.65 c-f2 harness-exit=0
+2026-11-27T11:06:05Z start v7.4-rc4 ubsan-f2
+2026-11-27T11:06:40Z end v7.4-rc4 ubsan-f2 harness-exit=0
+2026-11-27T11:06:40Z start v7.4-rc4-fix ubsan-f2
+2026-11-27T11:07:15Z end v7.4-rc4-fix ubsan-f2 harness-exit=0
+2026-11-27T11:07:15Z slot7 done

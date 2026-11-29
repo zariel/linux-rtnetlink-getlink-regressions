@@ -1,0 +1,41 @@
+Connected to domain '{domain}-20261126T220045Z-a5760593625f-9'
+Escape character is ^] (Ctrl + ])
+networkctl status enp1s0 --no-pager 2>&1 | head -12
+[?2004lTrying to open "/etc/systemd/hwdb/hwdb.bin"...
+Trying to open "/etc/udev/hwdb.bin"...
+Trying to open "/usr/lib/systemd/hwdb/hwdb.bin"...
+Trying to open "/usr/lib/udev/hwdb.bin"...
+=== trie on-disk ===
+tool version:          262
+file size:        13876995 bytes
+header size             80 bytes
+strings            2899387 bytes
+nodes             10977528 bytes
+varlink: Setting state idle-client
+varlink-network: Sending message: {"method":"io.systemd.Network.GetNamespaceId"}
+[?2004hsh-5.3# ip -d -br link show enp1s0
+[?2004lcat /sys/class/net/enp1s0/carrier /sys/class/net/enp1s0/operstate
+[1;36menp1s0           [0m[1;32mUP             [0m[1;33m52:54:00:62:5f:01 [0m<BROADCAST,MULTICAST,UP,LOWER_UP> 
+[?2004hsh-5.3# cat /sys/class/net/enp1s0/carrier /sys/class/net/enp1s0/operstate
+[?2004l1
+up
+[?2004hsh-5.3# networkctl status enp1s0 --no-pager 2>&1 | head -12; ip -d -br link show  enp1s0; cat /sys/class/net/enp1s0/carrier /sys/class/net/enp1s0/operstate
+[?2004lTrying to open "/etc/systemd/hwdb/hwdb.bin"...
+Trying to open "/etc/udev/hwdb.bin"...
+Trying to open "/usr/lib/systemd/hwdb/hwdb.bin"...
+Trying to open "/usr/lib/udev/hwdb.bin"...
+=== trie on-disk ===
+tool version:          262
+file size:        13876995 bytes
+header size             80 bytes
+strings            2899387 bytes
+nodes             10977528 bytes
+varlink: Setting state idle-client
+varlink-network: Sending message: {"method":"io.systemd.Network.GetNamespaceId"}
+[1;36menp1s0           [0m[1;32mUP             [0m[1;33m52:54:00:62:5f:01 [0m<BROADCAST,MULTICAST,UP,LOWER_UP> 
+1
+up
+[?2004hsh-5.3# [?2004l
+exit
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;end=a770ad94ec1340e193ee16b77b14bda3\[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=5ed71ebdce4948a1a39deb584a631603;user=root;hostname={host};machineid={machine-id};bootid=2e751781408b4a628fa9fc3cbafeb074;pid=792;pidfdid=515;comm=(sh);servicename=debug-shell.service;invocationid=d16c1200ced14fd99412b238d102755c;type=service\[?2004hsh-5.3# 
+Session terminated, killing shell... ...killed.

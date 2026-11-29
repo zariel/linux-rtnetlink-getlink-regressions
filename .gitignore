@@ -1,0 +1,7 @@
+/kernels/work/
+harness/virtio-carrier
+nlrace/go/nlrace
+__pycache__/
+*.pyc
+nlrace/c/nlrace
+nlrace/c/nlnetns
